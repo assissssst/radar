@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Радар + Hermes · один бот на всё</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{
+  --bg:#fbfaf6;--surface:#fff;--card:#fff;--line:#dce5df;--text:#163931;--muted:#5c736c;
+  --accent:#126453;--accent-ink:#fff;--warn:#b4492a;--soft:#eef4f0;
+  --chat:#dfece5;--dot:#c9ddd2;--bub:#fff;--bub-text:#163931;--out:#cdf0c2;--out-text:#163931;
+  --time:#6f857d;--head:#fff;--kb:#e3efe8;--kb-text:#126453;--frame:#163931;--link:#1a6fa3;
+  --shadow:0 30px 70px -34px rgba(22,57,49,.45);--r:22px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1210;--surface:#111b18;--card:#15221e;--line:rgba(255,255,255,.09);--text:#e9f2ed;--muted:#93a8a0;
+  --accent:#5cc59a;--accent-ink:#06130e;--warn:#f0a37f;--soft:#13201c;
+  --chat:#0e1a16;--dot:rgba(255,255,255,.035);--bub:#1b2a25;--bub-text:#e6efe9;--out:#2a5a44;--out-text:#eaf7ef;
+  --time:#8aa198;--head:#13201c;--kb:#24413a;--kb-text:#d6efe3;--frame:#1f2e29;--link:#6ab3f3;
+  --shadow:0 30px 80px -30px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+a{color:var(--accent)}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.04;letter-spacing:-.03em;margin:0 0 14px;font-weight:750}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:750}
+h3{font-size:18px;margin:0 0 6px;font-weight:650}
+p{margin:0 0 12px;max-width:68ch}
+.muted{color:var(--muted)}
+.small{font-size:14px;color:var(--muted)}
+section{padding:clamp(40px,6vw,84px) 0}
+.alt{background:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* шапка */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand svg{width:34px;height:34px;flex:none}
+.badge{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0;padding:0;list-style:none}
+.stats li{display:flex;flex-direction:column}
+.stats b{font-size:28px;font-weight:750;letter-spacing:-.02em;color:var(--accent);line-height:1.1}
+.stats span{font-size:14px;color:var(--muted)}
+
+/* телефоны */
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:36px}
+@media(max-width:860px){.phones{grid-template-columns:minmax(0,1fr)}}
+.col h2{font-size:24px;margin-bottom:4px}
+.role{margin:0 0 14px;color:var(--muted);font-size:15px;min-height:48px}
+.phone{position:relative;height:700px;border:9px solid var(--frame);border-radius:46px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);max-width:430px;margin:0 auto;width:100%}
+@media(max-width:520px){.phone{height:calc(100svh - 160px);min-height:540px;border-width:6px;border-radius:34px}}
+.tg{display:flex;gap:10px;align-items:center;padding:12px 14px;background:var(--head);border-bottom:1px solid var(--line)}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+.ava svg{width:24px;height:24px}
+.tg small{display:block;color:var(--muted);font-size:13px;line-height:1.2}
+.chat{flex:1;overflow-y:auto;padding:12px 10px 14px;display:flex;flex-direction:column;gap:8px;background-color:var(--chat);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:16px 16px;overscroll-behavior:contain}
+.day{align-self:center;background:rgba(0,0,0,.28);color:#fff;font-size:13px;padding:2px 10px;border-radius:10px}
+.msg{max-width:90%;background:var(--bub);color:var(--bub-text);border-radius:16px 16px 16px 5px;padding:7px 11px 5px;font-size:15px;line-height:1.42;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--out);color:var(--out-text);border-radius:16px 16px 5px 16px}
+.msg .t{display:block;text-align:right;font-size:12px;color:var(--time);margin-top:2px}
+.msg a{color:var(--link);text-decoration:none}
+.msg i{opacity:.8}
+.pimg{display:block;width:calc(100% + 14px);max-width:none;margin:-3px -7px 7px;border-radius:12px;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.photo{border-radius:12px;margin:-3px -7px 7px;aspect-ratio:4/3;border:1.5px dashed var(--time);display:grid;place-items:center;text-align:center;padding:16px;font-size:13px;color:var(--time);white-space:normal}
+.kb{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:5px;max-width:90%}
+.kb button{min-height:44px;border:0;border-radius:10px;background:var(--kb);color:var(--kb-text);font-size:14px;font-weight:600;transition:opacity .2s}
+.kb button:disabled{opacity:.45;cursor:default}
+.sugg{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--head);border-top:1px solid var(--line);scrollbar-width:thin}
+.sugg button{flex:none;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.sugg button:hover{border-color:var(--accent)}
+.sugg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.send{display:flex;gap:6px;padding:8px;background:var(--head)}
+.send input{flex:1;font-size:16px;font-family:inherit;border:1px solid var(--line);border-radius:22px;padding:10px 14px;background:var(--bg);color:var(--text)}
+.send button{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.send svg{width:20px;height:20px}
+.explain{margin:14px auto 0;max-width:430px;font-size:15px;color:var(--muted);min-height:3em}
+
+/* шкала */
+.tl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl:first-child{border-top:1px solid var(--line)}
+.tl b.when{font-size:20px;font-weight:750;line-height:1.2;color:var(--accent)}
+.tl small{display:block;color:var(--muted);font-size:14px}
+.tl p{margin:0}
+@media(max-width:520px){.tl{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* сетки */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.fun{display:grid;gap:12px}
+.bar{height:40px;border-radius:10px;background:var(--line);color:var(--text);display:flex;align-items:center;padding:0 12px;font-weight:650;white-space:nowrap;min-width:max-content}
+.bar.a{background:var(--accent);color:var(--accent-ink)}
+.tiers{list-style:none;margin:0;padding:0;counter-reset:t}
+.tiers li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tiers li::before{counter-increment:t;content:counter(t);width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
+.tiers small{display:block;color:var(--muted);font-size:14px}
+
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.todo .m{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;margin-top:2px}
+.todo .done .m{background:var(--accent);border-color:var(--accent)}
+.todo .now .m{border-color:var(--warn)}
+.todo .m svg{width:14px;height:14px}
+.todo small{display:block;color:var(--muted);font-size:14px}
+.who{display:inline-block;margin-top:4px;font-size:13px;font-weight:650;color:var(--warn)}
+.colh{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
+.progress{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 24px}
+.progress b{font-size:40px;font-weight:750;letter-spacing:-.02em;color:var(--accent);line-height:1}
+.track{flex:1 1 200px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent);border-radius:99px}
+
+.money{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.money{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.money{grid-template-columns:minmax(0,1fr)}}
+.money div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.money b{display:block;font-size:30px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+.money small{color:var(--muted);font-size:14px}
+footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.phone{height:640px}
+.arch{display:flex;flex-direction:column;align-items:center;margin-top:24px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;text-align:center;font-weight:650}
+.node small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.node.core{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.node.core small{color:var(--accent-ink);opacity:.85}
+.vline{width:2px;height:26px;background:var(--line)}
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:900px}
+@media(max-width:760px){.branches{grid-template-columns:minmax(0,1fr)}}
+.plain{margin:0;padding-left:20px}.plain li{margin:0 0 10px;max-width:70ch}
+.cmp{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);margin-top:18px}
+.cmp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:14px 18px;border-top:1px solid var(--line)}
+.cmp-row.head{border-top:0;background:var(--soft);font-weight:650;font-size:14px;color:var(--muted)}
+@media(max-width:760px){.cmp-row{grid-template-columns:minmax(0,1fr);gap:4px}.cmp-row.head{display:none}.cmp-row span:first-child{font-weight:650}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="var(--accent)"/><circle cx="24" cy="24" r="13" fill="none" stroke="var(--bg)" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="var(--bg)"/><path d="M24 24 35 14" stroke="var(--bg)" stroke-width="3" stroke-linecap="round"/></svg>Радар + Hermes</div>
+    <span class="badge">план · 22.12.2026</span>
+  </div>
+  <h1>Один бот на всё</h1>
+  <p class="lead">Предложение: объединить Радар и ассистента Hermes в одного бота. Пятничные новости, настройки и обычная переписка с ассистентом будут в одном окне Telegram. За смыслом бот будет обращаться к общей векторной памяти. Это план на согласование, пока ничего не установлено.</p>
+  <ul class="stats">
+    <li><b>1</b><span>бот вместо двух</span></li>
+    <li><b>0 ₽</b><span>Hermes, Mem0, Qdrant (свой сервер)</span></li>
+    <li><b>2</b><span>вопроса проверить на тесте</span></li>
+    <li><b>25.12</b><span>Радар выходит по-старому</span></li>
+  </ul>
+</header>
+
+<section>
+  <div class="wrap grid2">
+    <div>
+      <h2>Как это будет выглядеть</h2>
+      <p class="muted">В одном чате руководитель получает выпуск, ставит оценки, меняет настройки обычной фразой и даёт поручения. Отдельного бота настроек и отдельного ассистента не будет.</p>
+      <ul class="tiers">
+        <li><div><h3>Пятница, 08:00 — выпуск Радара</h3><small>По расписанию Hermes запускает готовые скрипты Радара: новости, гаджеты и YouTube с той же планкой отбора.</small></div></li>
+        <li><div><h3>Оценки</h3><small>👍 или 👎 под новостью. Оценки попадают в память и влияют на следующий отбор.</small></div></li>
+        <li><div><h3>Настройки словами</h3><small>«Ставь дайджест на понедельник», «добавь тему логистика». Hermes сам правит config.yaml.</small></div></li>
+        <li><div><h3>Поручения и вопросы</h3><small>«Сравни 3 CRM», «напомни в четверг», «что было про ИИ-агентов за месяц?» Ответы опираются на память и архив выпусков.</small></div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="phone" aria-label="Пример переписки в объединённом боте">
+        <div class="tg"><div class="ava"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="var(--accent-ink)" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="var(--accent-ink)"/></svg></div><div><b>Ассистент</b><small>бот · пример</small></div></div>
+        <div class="chat">
+          <span class="day">Пятница</span>
+          <div class="msg"><b>Главное за неделю</b>
+1. ИИ-агент для переписки с клиентами вышел в открытый доступ — можно подключить к сайту за вечер.
+2. …
+<i>Оцените кнопками ниже</i><span class="t">08:00</span></div>
+          <div class="kb"><button type="button">1 👍</button><button type="button">1 👎</button></div>
+          <span class="day">Понедельник</span>
+          <div class="msg me">Что было про ИИ-агентов за последний месяц?<span class="t">10:12</span></div>
+          <div class="msg">Три выпуска: 4.12, 11.12, 18.12. Самое полезное, по вашим оценкам, — агент для переписки с клиентами. Коротко по каждому…<span class="t">10:12</span></div>
+          <div class="msg me">Перенеси дайджест на понедельник 9:00<span class="t">10:14</span></div>
+          <div class="msg">Готово: дайджест — по понедельникам в 09:00 по Рио. YouTube оставила на пятнице.<span class="t">10:14</span></div>
+          <div class="msg me">Напомни в четверг про встречу с поставщиком<span class="t">10:15</span></div>
+          <div class="msg">Напомню в четверг в 09:00.<span class="t">10:15</span></div>
+        </div>
+      </div>
+      <p class="explain">Это иллюстрация: ответы придуманы для примера, это не настоящая переписка.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Как устроено внутри</h2>
+    <div class="arch" role="img" aria-label="Схема: Telegram, один бот, Hermes на сервере; от него переписка, расписание со скриптами Радара и память Mem0 с векторной базой">
+      <div class="node top-node">Telegram · один бот</div>
+      <div class="vline"></div>
+      <div class="node core">Hermes на сервере<small>модель — DeepSeek</small></div>
+      <div class="vline"></div>
+      <div class="branches">
+        <div class="node">Переписка и поручения<small>ответы, поиск, напоминания</small></div>
+        <div class="node">Задачи по расписанию<small>пятница 08:00 → скрипты Радара</small></div>
+        <div class="node">Память<small>Mem0 + векторная база Qdrant или pgvector</small></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:36px">
+      <div>
+        <h3>Что переезжает</h3>
+        <ul class="plain">
+          <li>Токен нынешнего бота передаётся Hermes. Менять бота в Telegram не нужно.</li>
+          <li>Скрипты отбора Радара на Python запускаются на сервере в режиме «задача без модели». Сам отбор не переписываем.</li>
+          <li>Настройки (config.yaml) — их меняют сообщением в чате.</li>
+          <li>Отправленные новости и оценки сохраняются в общую векторную память.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Что отключается после проверки</h3>
+        <ul class="plain">
+          <li>Бот настроек в Cloudflare.</li>
+          <li>Будильник Cloudflare и запуск в GitHub Actions.</li>
+          <li>Отключаем только когда объединённый бот проверен. До этого всё работает по-старому.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Что проверить до переезда</h2>
+    <p class="muted">Две вещи, которые уже работают в Радаре, в документации Hermes я не нашла. Их проверим на пробной установке с временным тестовым ботом.</p>
+    <div class="cmp">
+      <div class="cmp-row head"><span>Сейчас в Радаре</span><span>Что известно о Hermes</span><span>Если не окажется</span></div>
+      <div class="cmp-row"><span>Кнопки 👍 / 👎 под новостями</span><span>Обрабатывает ли нажатия кнопок под сообщениями — в документации не нашла</span><span>Реакция 👍 / 👎 на сообщение, ответ словами или небольшое дополнение к Hermes</span></div>
+      <div class="cmp-row"><span>Незнакомым бот молчит, админу — кнопки «Разрешить / Игнорировать»</span><span>Есть список разрешённых и отказ по умолчанию. В режиме «кода» незнакомец получает код, то есть ответ. Молчит ли бот при отказе — не указано</span><span>Строгий список разрешённых. Уведомление админу с кнопками дописать самим</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Порядок работ</h2>
+    <div class="progress"><b>0 / 6</b><div class="track"><i style="width:4%"></i></div><span class="small">ждём данные сервера</span></div>
+    <ul class="todo">
+      <li class="now"><span class="m"></span><div><b>Данные сервера</b><small>Какая система, сколько памяти, доступ по SSH. Доступ передать через буфер обмена, не в чате. Требований к памяти и диску в документации Hermes нет.</small><span class="who">нужно от вас</span></div></li>
+      <li><span class="m"></span><div><b>Пробная установка Hermes с временным тестовым ботом</b><small>Подключить DeepSeek, включить защиту, проверить кнопки и молчание для незнакомых.</small></div></li>
+      <li><span class="m"></span><div><b>Векторная память</b><small>Поставить Mem0 и Qdrant (или pgvector) на сервер и проверить поиск по смыслу.</small></div></li>
+      <li><span class="m"></span><div><b>Перенос Радара в расписание Hermes</b><small>Скрипты отбора на сервере, пробный выпуск без отправки.</small></div></li>
+      <li><span class="m"></span><div><b>Переключение</b><small>Передать Hermes нынешнего бота, отключить Cloudflare и GitHub Actions.</small></div></li>
+      <li><span class="m"></span><div><b>Если не подойдёт</b><small>Вернуться к двум ботам или к векторной базе внутри нынешнего Радара. Ничего не теряется: Радар работает, пока не проверена замена.</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Безопасность</h2>
+    <div class="grid2">
+      <ul class="plain">
+        <li><b>Команды — только в Docker-контейнере.</b> Hermes умеет выполнять команды на сервере, контейнер не даёт ему тронуть сам сервер.</li>
+        <li><b>Задачи по расписанию не выполняют опасные команды</b>, агент не создаёт себе расписание сам. Так в Hermes по умолчанию.</li>
+      </ul>
+      <ul class="plain">
+        <li><b>Новые навыки — только с подтверждения.</b> Включить skills.write_approval: по умолчанию проверка выключена.</li>
+        <li><b>Ключи — на сервере, в ~/.hermes/.env.</b> Бот — на рабочем аккаунте, личный аккаунт руководителя для рассылок не используется.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Стоимость</h2>
+    <div class="money">
+      <div><b>0 ₽</b><small>Hermes — открытый код, лицензия MIT</small></div>
+      <div><b>0 ₽</b><small>Mem0 и Qdrant на своём сервере</small></div>
+      <div><b>по факту</b><small>DeepSeek — зависит от того, сколько будут писать. Замерим за первую неделю</small></div>
+      <div><b>?</b><small>Перевод текста в векторы для памяти — способ и цену ещё проверить</small></div>
+    </div>
+    <p class="small" style="margin-top:16px">Сервер уже есть. Если что-то выйдет дороже 1000 ₽, сначала согласуем.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Чем платим за объединение</h2>
+    <ul class="plain">
+      <li><b>Всё зависит от сервера.</b> Сейчас выпуск приходит без сервера. После переезда, если сервер ляжет, не будет ни выпуска, ни ассистента.</li>
+      <li><b>Обслуживание — на нас:</b> обновления Hermes, место на диске, перезапуски.</li>
+      <li><b>Hermes — молодой проект</b> (по стороннему обзору вышел в феврале 2026), настройки и команды могут меняться.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Источники: <a href="https://hermes-agent.nousresearch.com/docs" rel="noreferrer">документация Hermes</a>; разделы документации на зеркале hermesagent.com — <a href="https://hermesagent.com/docs/user-guide/messaging/telegram" rel="noreferrer">Telegram</a>, <a href="https://hermesagent.com/docs/user-guide/security" rel="noreferrer">безопасность</a>, <a href="https://hermesagent.com/docs/integrations/providers" rel="noreferrer">модели</a>, <a href="https://hermesagent.com/docs/user-guide/features/memory" rel="noreferrer">память</a>, <a href="https://hermesagent.com/docs/user-guide/features/memory-providers" rel="noreferrer">модули памяти</a>, <a href="https://hermesagent.com/docs/user-guide/features/cron" rel="noreferrer">расписание</a>; <a href="https://forklog.com/en/?p=97908" rel="noreferrer">ForkLog</a>.</p>
+    <p>Перед установкой сверю всё с официальным сайтом. <a href="./">← Страница Радара</a></p>
+  </div>
+</footer>
+<script type="module">
+import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11/+esm";
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  inView("section, footer", (el) => {
+    animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: .6, easing: [.22, 1, .36, 1] });
+    const items = el.querySelectorAll(".tiers li, .todo li, .money > div, .node, .cmp-row, .plain li, .msg");
+    if (items.length) animate(items, { opacity: [0, 1], y: [10, 0] }, { duration: .4, delay: stagger(.05, { start: .15 }) });
+  }, { amount: .12 });
+  document.addEventListener("pointerdown", (e) => { const b = e.target.closest("button"); if (b) animate(b, { scale: [1, .96, 1] }, { duration: .22 }); });
+}
+</script>
+</body>
+</html>
