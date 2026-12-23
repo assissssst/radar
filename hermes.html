@@ -167,6 +167,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <li><div><h3>Кто пользуется</h3><small>Только руководитель и ассистенты.</small></div></li>
         <li><div><h3>Незнакомые</h3><small>Бот им не отвечает, а админу приходит уведомление с кнопками «Разрешить / Игнорировать». Если в Hermes такого нет, допишем.</small></div></li>
         <li><div><h3>Кнопки 👍 / 👎</h3><small>Остаются под новостями. Если Hermes их не поддерживает, допишем.</small></div></li>
+        <li><div><h3>Настройки — командами и кнопками</h3><small>Команда /settings открывает меню: выбираете пункт и нажимаете значение. Писать ничего не нужно. Если в Hermes так нельзя, допишем.</small></div></li>
         <li><div><h3>Биржа</h3><small>Индексы от 5% за день, крупнейшие акции мира от 7%, нефть и металлы от 5%, валюты от 2%, криптовалюта от 15%.</small></div></li>
       </ul>
     </div>
@@ -185,8 +186,13 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
 <i>Почему:</i> отчёт хуже ожиданий · источник<span class="t">08:00</span></div>
           <div class="msg me">Почему упал биткоин на этой неделе?<span class="t">09:40</span></div>
           <div class="msg">Коротко: … Источники: …<span class="t">09:41</span></div>
-          <div class="msg me">Перенеси дайджест на понедельник<span class="t">10:14</span></div>
-          <div class="msg">Готово: дайджест по понедельникам в 08:00 по Рио.<span class="t">10:14</span></div>
+          <div class="msg me">/settings<span class="t">10:14</span></div>
+          <div class="msg"><b>⚙️ Настройки</b>
+Дайджест: пятница, 08:00 по Рио<span class="t">10:14</span></div>
+          <div class="kb"><button type="button">📅 День</button><button type="button">🕗 Время</button><button type="button">📈 Биржа</button><button type="button">🎬 YouTube</button></div>
+          <div class="msg">📅 День дайджеста — сейчас пятница<span class="t">10:14</span></div>
+          <div class="kb"><button type="button">Пн</button><button type="button">Ср</button><button type="button">Пт ✅</button></div>
+          <div class="msg">Готово: дайджест по понедельникам.<span class="t">10:15</span></div>
         </div>
       </div>
       <p class="explain">Иллюстрация: ответы и цифры придуманы для примера, это не настоящая переписка.</p>
@@ -206,7 +212,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
       <div class="cmp-row"><span>Поиск и сравнение</span><span>нет</span><span>по запросу в чате</span></div>
       <div class="cmp-row"><span>Вопросы по архиву новостей</span><span>нет</span><span>поиск по смыслу через векторную память</span></div>
       <div class="cmp-row"><span>Таблица устройств, которые уже есть</span><span>нет</span><span>не предлагает то, что уже есть или похоже</span></div>
-      <div class="cmp-row"><span>Настройки</span><span>отдельные команды бота</span><span>обычной фразой в том же чате</span></div>
+      <div class="cmp-row"><span>Настройки</span><span>/settings показывает, менять нужно сообщением</span><span>командами и кнопками, писать ничего не нужно</span></div>
     </div>
   </div>
 </section>
@@ -257,7 +263,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <ul class="todo">
           <li><span class="m"></span><div><b>Скрипты Радара в расписание Hermes</b><small>Выпуск, YouTube, криптовалюта и биржа. Пробный выпуск без отправки.</small></div></li>
           <li><span class="m"></span><div><b>Архив, оценки, устройства — в память</b><small>Чтобы отвечать про прошлые выпуски и не предлагать лишнее.</small></div></li>
-          <li><span class="m"></span><div><b>Настройки словами</b><small>Hermes правит config.yaml по сообщению в чате.</small></div></li>
+          <li><span class="m"></span><div><b>Настройки командами и кнопками</b><small>Меню /settings: выбрать пункт и нажать значение. Если в Hermes так нельзя, допишем.</small></div></li>
           <li><span class="m"></span><div><b>Переключение</b><small>Токен нынешнего бота — Hermes; бот настроек и будильник в Cloudflare, расписание в GitHub — выключить.</small></div></li>
           <li><span class="m"></span><div><b>Первая неделя</b><small>Слежу за выпуском и расходами. Если что-то не так — вернуть Радар, ничего не теряется.</small></div></li>
         </ul>
