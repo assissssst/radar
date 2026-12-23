@@ -236,6 +236,38 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
 
 <section class="alt">
   <div class="wrap">
+    <h2>Что нужно для подключения</h2>
+    <p class="muted">Три вещи для установки и два ответа. Пароли и токены передаются через буфер обмена, не в чат.</p>
+    <div class="cols">
+      <div>
+        <div class="colh"><h3>Обязательно</h3></div>
+        <ul class="todo">
+          <li class="now"><span class="m"></span><div><b>1. Данные сервера</b><small>Система (лучше Linux; Hermes поддерживает и Mac, и Windows), объём памяти и свободного места на диске, работает ли сервер круглосуточно, есть ли права администратора (sudo) — чтобы поставить Docker и запустить Hermes как службу.</small><span class="who">нужно от вас</span></div></li>
+          <li class="now"><span class="m"></span><div><b>2. Доступ по SSH</b><small>Ассистент создаёт пару ключей и присылает открытую часть, вы добавляете её на сервер (~/.ssh/authorized_keys или панель хостинга) и присылаете адрес и имя пользователя. Пароль не нужен. Если так нельзя — пароль через буфер обмена.</small><span class="who">нужно от вас</span></div></li>
+          <li class="now"><span class="m"></span><div><b>3. Тестовый бот</b><small>В BotFather на рабочем аккаунте: /newbot, любое имя. Токен скопировать в буфер обмена. Нынешний бот не трогаем, пока всё не проверим.</small><span class="who">нужно от вас</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="colh"><h3>Ответы</h3></div>
+        <ul class="todo">
+          <li class="now"><span class="m"></span><div><b>4. Какая модель</b><small>DeepSeek, как сейчас, или модель Hermes от Nous Research. Если Hermes — нужен ключ OpenRouter на рабочую почту для пробного сравнения (центы).</small><span class="who">решение руководителя</span></div></li>
+          <li class="now"><span class="m"></span><div><b>5. Кто админ</b><small>Подтвердить, кому приходят уведомления о незнакомых и об ошибках. Если есть ещё ассистенты — их Telegram ID.</small><span class="who">нужно от вас</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="colh"><h3>Можно позже</h3></div>
+        <ul class="todo">
+          <li><span class="m"></span><div><b>6. Список устройств руководителя</b><small>Название и модель, текстом или таблицей. Хранится только на сервере.</small></div></li>
+          <li><span class="m"></span><div><b>7. Отдельный ключ DeepSeek</b><small>По желанию: чтобы считать расходы на переписку отдельно от выпусков. Без него берём нынешний.</small></div></li>
+          <li><span class="m"></span><div><b>Остальное — на ассистенте</b><small>Проверка связи с Telegram и DeepSeek, установка Docker, Hermes, Ollama, Mem0 и Qdrant, защита, проверка кнопок и молчания для незнакомых.</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <h2>Порядок перехода</h2>
     <div class="progress"><b>1 / 4</b><div class="track"><i style="width:15%"></i></div><span class="small">подготовка идёт, ждём сервер</span></div>
     <div class="cols">
@@ -272,7 +304,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
   </div>
 </section>
 
-<section>
+<section class="alt">
   <div class="wrap">
     <h2>Безопасность</h2>
     <div class="grid2">
@@ -288,7 +320,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <h2>Стоимость</h2>
     <div class="money">
@@ -301,7 +333,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
   </div>
 </section>
 
-<section>
+<section class="alt">
   <div class="wrap">
     <h2>Чем платим за переход</h2>
     <ul class="plain">
