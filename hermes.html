@@ -228,7 +228,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
       <div class="branches">
         <div class="node">Переписка и поручения<small>поиск, сравнение, вопросы, настройки</small></div>
         <div class="node">Задачи по расписанию<small>пятница — выпуск; каждый день — биржа</small></div>
-        <div class="node">Память<small>Mem0 + векторная база Qdrant или pgvector; архив, оценки, устройства</small></div>
+        <div class="node">Память<small>Mem0 + Qdrant на сервере, векторы — локальная модель nomic-embed-text; архив, оценки, устройства</small></div>
       </div>
     </div>
   </div>
@@ -255,7 +255,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
           <li><span class="m"></span><div><b>Hermes на сервере</b><small>Служба с автоперезапуском, модель DeepSeek, тестовый бот.</small></div></li>
           <li><span class="m"></span><div><b>Защита</b><small>Команды только в Docker, навыки — с подтверждения, расписание без опасных команд.</small></div></li>
           <li><span class="m"></span><div><b>Проверить спорное</b><small>Кнопки 👍 / 👎 и молчание для незнакомых; если нет — дописать.</small></div></li>
-          <li><span class="m"></span><div><b>Векторная память</b><small>Mem0 + Qdrant или pgvector; выяснить, чем переводить текст в векторы и сколько это стоит.</small></div></li>
+          <li><span class="m"></span><div><b>Векторная память</b><small>Официальный модуль Mem0, база Qdrant прямо на сервере, векторы — бесплатная локальная модель nomic-embed-text (274 МБ). Проверить, что разбор памяти работает на DeepSeek.</small></div></li>
         </ul>
       </div>
       <div>
@@ -295,7 +295,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
       <div><b>0 ₽</b><small>Hermes — открытый код, лицензия MIT</small></div>
       <div><b>0 ₽</b><small>Mem0 и Qdrant на своём сервере; котировки CNBC и курсы ЕЦБ</small></div>
       <div><b>по факту</b><small>DeepSeek — зависит от того, сколько будут писать; замерим за первую неделю</small></div>
-      <div><b>?</b><small>Перевод текста в векторы для памяти — способ и цену ещё проверить</small></div>
+      <div><b>0 ₽</b><small>Перевод текста в векторы — локальная модель на сервере. Разбор памяти на DeepSeek — по оценке меньше $1 в месяц</small></div>
     </div>
     <p class="small" style="margin-top:16px">Сервер уже есть. Если что-то выйдет дороже 1000 ₽, сначала согласуем.</p>
   </div>
