@@ -170,7 +170,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <li><div><h3>Под новостями: 👍 / 👎 / 🔎</h3><small>Оценки учитываются при следующем отборе. 🔎 «Подробнее» — разбор с источниками за 1–3 минуты, только тому, кто нажал.</small></div></li>
         <li><div><h3>Настройки — кнопками</h3><small>Команда /settings открывает меню: выбираете пункт и нажимаете значение. Если менять фразой, бот сначала спросит подтверждение.</small></div></li>
         <li><div><h3>Руководитель не видит «внутрянку»</h3><small>Ему приходят только выпуски и ответы. Служебные сообщения — незнакомые, сбои, резервная копия — получают только ассистенты.</small></div></li>
-        <li><div><h3>Биржа</h3><small>Пока только криптовалюта: от 15% за сутки или от 30% за неделю. Индексы, акции, сырьё и валюты подготовлены, но не подключены.</small></div></li>
+        <li><div><h3>Биржа</h3><small>Подключена 24.12. Раз в день — резкие движения с причиной: индексы от 5%, 30 крупнейших акций мира от 7%, нефть и металлы от 5%, валюты от 2% (с курсом реала). Крипта — от 15% за сутки или 30% за неделю.</small></div></li>
       </ul>
     </div>
     <div>
@@ -208,7 +208,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
     <div class="cmp">
       <div class="cmp-row head"><span>Задача</span><span>Было в Радаре</span><span>Сейчас на Hermes</span></div>
       <div class="cmp-row"><span>Новости, гаджеты, YouTube по пятницам</span><span>работало</span><span>✅ то же, по расписанию Hermes</span></div>
-      <div class="cmp-row"><span>Биржа: резкие движения и причины</span><span>только криптовалюта</span><span>✅ криптовалюта; остальное подготовлено, не подключено</span></div>
+      <div class="cmp-row"><span>Биржа: резкие движения и причины</span><span>только криптовалюта</span><span>✅ крипта, индексы, крупнейшие акции, сырьё, валюты</span></div>
       <div class="cmp-row"><span>«Почему упал биткоин?» и похожие вопросы</span><span>причина только вместе с сообщением о резком движении</span><span>✅ можно спросить в чате в любой момент</span></div>
       <div class="cmp-row"><span>Поиск и сравнение</span><span>нет</span><span>✅ по запросу в чате</span></div>
       <div class="cmp-row"><span>Вопросы по архиву новостей</span><span>нет</span><span>✅ бот ищет в присланном за полгода</span></div>
@@ -310,6 +310,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <ul class="todo">
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>1. Меню бота</b><small>Сделано 24.12: в меню /settings, /new, /stop, у ассистента ещё /users. Остальные команды Hermes скрыты.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Внутрянка — только ассистентам</b><small>Служебные сообщения получают оба ассистента; руководителю — только выпуски и ответы.</small></div></li>
+          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Биржа подключена</b><small>Индексы, 30 крупнейших акций мира, нефть и металлы, валюты. Проверка раз в день; включить, выключить и пороги — в ⚙️ Настройках. «Рынок сейчас» показывает и биржу.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Управление кнопками</b><small>Внизу чата всегда: «Дайджест сейчас», «Рынок сейчас», «Прошлые выпуски», «Настройки». Под каждой новостью — 🔎 «Подробнее». Проверено в Telegram.</small></div></li>
         </ul>
       </div>
@@ -318,7 +319,6 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <ul class="todo">
           <li class="now"><span class="m"></span><div><b>1. Подключить руководителя</b><small>Ему нужно написать боту — ассистентам придёт карточка, остаётся нажать «Разрешить».</small><span class="who">нужно от руководителя</span></div></li>
           <li class="now"><span class="m"></span><div><b>2. Первая неделя</b><small>Следить за выпусками и расходами DeepSeek. Первый выпуск через Hermes — пятница, 25.12.</small><span class="who">идёт</span></div></li>
-          <li><span class="m"></span><div><b>Биржа</b><small>Подключить по решению руководителя.</small></div></li>
           <li><span class="m"></span><div><b>Отдельный ключ DeepSeek</b><small>По желанию: чтобы считать расходы на переписку отдельно от выпусков.</small></div></li>
         </ul>
       </div>
