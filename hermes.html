@@ -154,7 +154,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
     <li><b>1</b><span>бот вместо двух</span></li>
     <li><b>4 / 4</b><span>этапа пройдены</span></li>
     <li><b>0 ₽</b><span>Hermes и память</span></li>
-    <li><b>1</b><span>дело осталось</span></li>
+    <li><b>2</b><span>дела осталось</span></li>
   </ul>
 </header>
 
@@ -164,10 +164,11 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
       <h2>Что сделано</h2>
       <ul class="tiers">
         <li><div><h3>Один бот на Hermes</h3><small>24.12 Hermes получил нынешнего бота. Перед этим всё проверили на тестовом.</small></div></li>
-        <li><div><h3>Кто пользуется</h3><small>Руководитель и ассистент. Список допущенных перенесён со старого бота.</small></div></li>
-        <li><div><h3>Незнакомые</h3><small>Бот им не отвечает, а админу приходит карточка «Разрешить / Игнорировать». Дописано и проверено.</small></div></li>
+        <li><div><h3>Кто пользуется</h3><small>Сейчас в боте два ассистента. Руководитель подключится, когда напишет боту: ассистентам придёт карточка «Разрешить».</small></div></li>
+        <li><div><h3>Незнакомые</h3><small>Бот им не отвечает, а ассистентам приходит карточка «Разрешить / Игнорировать». Дописано и проверено.</small></div></li>
         <li><div><h3>Кнопки 👍 / 👎</h3><small>Остаются под новостями, оценки учитываются при следующем отборе. Дописано.</small></div></li>
         <li><div><h3>Настройки — кнопками</h3><small>Команда /settings открывает меню: выбираете пункт и нажимаете значение. Если менять фразой, бот сначала спросит подтверждение.</small></div></li>
+        <li><div><h3>Руководитель не видит «внутрянку»</h3><small>Ему приходят только выпуски и ответы. Служебные сообщения — незнакомые, сбои, резервная копия — получают только ассистенты.</small></div></li>
         <li><div><h3>Биржа</h3><small>Пока только криптовалюта: от 15% за сутки или от 30% за неделю. Индексы, акции, сырьё и валюты подготовлены, но не подключены.</small></div></li>
       </ul>
     </div>
@@ -308,11 +309,13 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <div class="colh"><h3>Сделано сегодня</h3></div>
         <ul class="todo">
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>1. Меню бота</b><small>Сделано 24.12: в меню /settings, /new, /stop, у ассистента ещё /users. Остальные команды Hermes скрыты.</small></div></li>
+          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Внутрянка — только ассистентам</b><small>Служебные сообщения получают оба ассистента; руководителю — только выпуски и ответы.</small></div></li>
         </ul>
       </div>
       <div>
         <div class="colh"><h3>Можно позже</h3></div>
         <ul class="todo">
+          <li class="now"><span class="m"></span><div><b>1. Подключить руководителя</b><small>Ему нужно написать боту — ассистентам придёт карточка, остаётся нажать «Разрешить».</small><span class="who">нужно от руководителя</span></div></li>
           <li class="now"><span class="m"></span><div><b>2. Первая неделя</b><small>Следить за выпусками и расходами DeepSeek. Первый выпуск через Hermes — пятница, 25.12.</small><span class="who">идёт</span></div></li>
           <li><span class="m"></span><div><b>Биржа и экзоскелеты</b><small>Подключить по решению руководителя.</small></div></li>
           <li><span class="m"></span><div><b>Отдельный ключ DeepSeek</b><small>По желанию: чтобы считать расходы на переписку отдельно от выпусков.</small></div></li>
