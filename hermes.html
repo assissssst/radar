@@ -154,7 +154,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
     <li><b>1</b><span>бот вместо двух</span></li>
     <li><b>4 / 4</b><span>этапа пройдены</span></li>
     <li><b>0 ₽</b><span>Hermes и память</span></li>
-    <li><b>5</b><span>дел осталось</span></li>
+    <li><b>3</b><span>дела осталось</span></li>
   </ul>
 </header>
 
@@ -305,23 +305,22 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
     <h2>Что осталось</h2>
     <div class="cols">
       <div>
-        <div class="colh"><h3>На ассистенте</h3></div>
+        <div class="colh"><h3>Сделано сегодня</h3></div>
         <ul class="todo">
-          <li class="now"><span class="m"></span><div><b>1. Защита сервера</b><small>Вход только по ключу, без пароля; включить файрвол.</small><span class="who">на этой неделе</span></div></li>
-          <li class="now"><span class="m"></span><div><b>2. Меню бота</b><small>Hermes добавил в меню свои команды. Оставить только нужные: /settings, /users, /new, /stop.</small><span class="who">на этой неделе</span></div></li>
+          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>1. Меню бота</b><small>Сделано 24.12: в меню /settings, /new, /stop, у ассистента ещё /users. Остальные команды Hermes скрыты.</small></div></li>
         </ul>
       </div>
       <div>
         <div class="colh"><h3>Нужно от вас</h3></div>
         <ul class="todo">
-          <li class="now"><span class="m"></span><div><b>3. Ключ резервной копии</b><small>Сохранить ещё и в менеджер паролей: без него копию не расшифровать.</small><span class="who">нужно от вас</span></div></li>
-          <li class="now"><span class="m"></span><div><b>4. Токены доступа</b><small>Перевыпустить токен GitHub с меньшими правами. Токен Cloudflare отозвать, если он больше ни для чего не нужен.</small><span class="who">нужно от вас</span></div></li>
+          <li class="now"><span class="m"></span><div><b>2. Ключ резервной копии</b><small>Сохранить ещё и в менеджер паролей: без него копию не расшифровать.</small><span class="who">нужно от вас</span></div></li>
+          <li class="now"><span class="m"></span><div><b>3. Токены доступа</b><small>Перевыпустить токен GitHub с меньшими правами. Токен Cloudflare отозвать, если он больше ни для чего не нужен.</small><span class="who">нужно от вас</span></div></li>
         </ul>
       </div>
       <div>
         <div class="colh"><h3>Можно позже</h3></div>
         <ul class="todo">
-          <li class="now"><span class="m"></span><div><b>5. Первая неделя</b><small>Следить за выпусками и расходами DeepSeek. Первый выпуск через Hermes — пятница, 25.12.</small><span class="who">идёт</span></div></li>
+          <li class="now"><span class="m"></span><div><b>4. Первая неделя</b><small>Следить за выпусками и расходами DeepSeek. Первый выпуск через Hermes — пятница, 25.12.</small><span class="who">идёт</span></div></li>
           <li><span class="m"></span><div><b>Биржа и экзоскелеты</b><small>Подключить по решению руководителя.</small></div></li>
           <li><span class="m"></span><div><b>Отдельный ключ DeepSeek</b><small>По желанию: чтобы считать расходы на переписку отдельно от выпусков.</small></div></li>
         </ul>
@@ -350,7 +349,6 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Hermes на сервере</b><small>Служба с автоперезапуском, модель DeepSeek. Работает под отдельным пользователем без прав администратора.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Кнопки и молчание для незнакомых</b><small>Дописаны плагином и проверены на тестовом боте.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Векторная память</b><small>Mem0, база Qdrant на сервере, векторы — локальная модель nomic-embed-text, разбор на DeepSeek. Работает.</small></div></li>
-          <li class="now"><span class="m"></span><div><b>Защита сервера</b><small>Осталось закрыть вход по паролю и включить файрвол.</small><span class="who">на этой неделе</span></div></li>
         </ul>
       </div>
       <div>
@@ -380,7 +378,6 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
       <ul class="plain">
         <li><b>Ключи хранятся на сервере в закрытых файлах, бот — на рабочем аккаунте.</b> Личный аккаунт руководителя для рассылок не используется, список устройств хранится только на сервере.</li>
         <li><b>Резервная копия шифруется,</b> ключей в ней нет. Расшифровать её может только ассистент.</li>
-        <li><b>Осталось:</b> закрыть вход на сервер по паролю и включить файрвол.</li>
       </ul>
     </div>
   </div>
