@@ -73,6 +73,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .kb{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:5px;max-width:90%}
 .kb button{min-height:44px;border:0;border-radius:10px;background:var(--kb);color:var(--kb-text);font-size:14px;font-weight:600;transition:opacity .2s}
 .kb button:disabled{opacity:.45;cursor:default}
+.kb.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kb.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rkb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;background:var(--head);border-top:1px solid var(--line);flex:none}
+.rkb button{min-height:44px;border:0;border-radius:10px;background:var(--kb);color:var(--kb-text);font-size:14px;font-weight:600}
 .sugg{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--head);border-top:1px solid var(--line);scrollbar-width:thin}
 .sugg button{flex:none;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
 .sugg button:hover{border-color:var(--accent)}
@@ -149,7 +153,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
     <span class="badge">переход выполнен · 24.12.2026</span>
   </div>
   <h1>Радар перешёл на Hermes</h1>
-  <p class="lead">Радар и ассистент стали одним ботом на Hermes, на отдельном сервере. В одном чате приходят пятничные новости и сообщения о резких движениях криптовалюты, там же настройки кнопками и обычные поручения. Разговоры бот запоминает и находит по смыслу через векторную память. Старая схема в GitHub и Cloudflare выключена и удалена</p>
+  <p class="lead">Радар и ассистент стали одним ботом на Hermes, на отдельном сервере. В одном чате приходят пятничные новости и сообщения о резких движениях крипты и биржи, а управлять всем можно кнопками внизу чата или обычным сообщением. Разговоры бот запоминает и находит по смыслу через векторную память. Старая схема в GitHub и Cloudflare выключена и удалена</p>
   <ul class="stats">
     <li><b>1</b><span>бот вместо двух</span></li>
     <li><b>4 / 4</b><span>этапа пройдены</span></li>
@@ -178,26 +182,42 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <div class="tg"><div class="ava"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="var(--accent-ink)" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="var(--accent-ink)"/></svg></div><div><b>Ассистент</b><small>бот · пример</small></div></div>
         <div class="chat">
           <span class="day">Пятница</span>
-          <div class="msg"><b>Главное за неделю</b>
-1. ИИ-агент для переписки с клиентами вышел в открытый доступ…
-2. …
-<i>Оцените кнопками ниже</i><span class="t">08:00</span></div>
-          <div class="kb"><button type="button">1 👍</button><button type="button">1 👎</button></div>
-          <span class="day">Вторник</span>
-          <div class="msg">🚨 📉 <b>Биткоин −16% за сутки</b> · криптовалюта
-<i>Почему:</i> отчёт хуже ожиданий · источник<span class="t">08:00</span></div>
-          <div class="msg me">Почему упал биткоин на этой неделе?<span class="t">09:40</span></div>
-          <div class="msg">Коротко: … Источники: …<span class="t">09:41</span></div>
-          <div class="msg me">/settings<span class="t">10:14</span></div>
-          <div class="msg"><b>⚙️ Настройки</b>
-Дайджест: пятница, 08:00 по Сан-Паулу<span class="t">10:14</span></div>
-          <div class="kb"><button type="button">📅 День</button><button type="button">🕗 Время</button><button type="button">🚨 Алерты</button><button type="button">🎬 YouTube</button></div>
-          <div class="msg">📅 День дайджеста — сейчас пятница<span class="t">10:14</span></div>
-          <div class="kb"><button type="button">Пн</button><button type="button">Ср</button><button type="button">Пт ✅</button></div>
-          <div class="msg">Готово: дайджест по понедельникам.<span class="t">10:15</span></div>
+          <div class="msg"><b>📡 Радар · 18–25 декабря</b>
+<b>Новости</b>
+1. 🤖 <b>ИИ-агент для переписки с клиентами вышел в открытый доступ</b> — …
+<i>Важно:</i> … · <a>источник</a>
+2. 📈 …
+<b>Гаджеты</b> ↓ (2)
+<i>👍/👎 — оценка, следующие выпуски подстроятся. 🔎 — подробный разбор.</i><span class="t">08:17</span></div>
+          <div class="kb k3"><button type="button">1👍</button><button type="button">1👎</button><button type="button">1🔎</button></div>
+          <div class="msg">🔎 <b>ИИ-агент для переписки с клиентами…</b>
+<b>Что случилось</b> …
+<b>Почему важно</b> …
+<b>Что сделать</b> …
+<i>Источники:</i> <a>2–3 ссылки</a><span class="t">08:20</span></div>
+          <span class="day">Понедельник</span>
+          <div class="msg">🚨 📉 <b>Nvidia −8.2% за день</b> · акция
+<i>Почему:</i> … · <a>источник</a><span class="t">08:17</span></div>
+          <div class="msg me">₿ Рынок сейчас<span class="t">09:40</span></div>
+          <div class="msg"><b>Рынок сейчас</b>
+📈 <b>Биржа</b> · за день
+S&amp;P 500: … · −1.9%
+Золото: … · +0.4%
+Доллар / реал: … · +0.3%
+₿ <b>Крипта</b> · за сутки / за неделю
+Bitcoin: … · −2.1% / +3.0%<span class="t">09:40</span></div>
+          <div class="msg me">Почему упала Nvidia?<span class="t">09:42</span></div>
+          <div class="msg">Коротко: … Источники: …<span class="t">09:43</span></div>
+          <div class="msg me">⚙️ Настройки<span class="t">10:14</span></div>
+          <div class="msg"><b>⚙️ Настройки Радара</b>
+🕗 Отправка: 08:00 (Сан-Паулу)
+📰 Дайджест: вкл, день пт, новостей до 5, гаджетов до 2
+📈 Биржа: вкл, за день: индексы ±5%, акции ±7%…<span class="t">10:14</span></div>
+          <div class="kb k2"><button type="button">✅ Дайджест</button><button type="button">День: пт ▸</button><button type="button">✅ Алерты крипты</button><button type="button">✅ Биржа</button><button type="button">🕗 −1 час</button><button type="button">🕗 +1 час</button></div>
         </div>
+        <div class="rkb" aria-label="Кнопки внизу чата"><button type="button">📰 Дайджест сейчас</button><button type="button">₿ Рынок сейчас</button><button type="button">🗂 Прошлые выпуски</button><button type="button">⚙️ Настройки</button></div>
       </div>
-      <p class="explain">Иллюстрация: ответы и цифры придуманы для примера, это не настоящая переписка.</p>
+      <p class="explain">Иллюстрация: вид и кнопки — как в боте сейчас; новости и цифры придуманы для примера.</p>
     </div>
   </div>
 </section>
