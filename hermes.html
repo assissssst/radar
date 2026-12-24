@@ -75,8 +75,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .kb button:disabled{opacity:.45;cursor:default}
 .kb.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kb.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kb.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .rkb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;background:var(--head);border-top:1px solid var(--line);flex:none}
 .rkb button{min-height:44px;border:0;border-radius:10px;background:var(--kb);color:var(--kb-text);font-size:14px;font-weight:600}
+.rkb button,.kb button{cursor:pointer}
+.rkb button:focus-visible,.kb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.phone{position:relative}
+.day.hint{background:var(--accent);color:var(--bg)}
+.toast{position:absolute;left:50%;top:76px;transform:translateX(-50%);max-width:86%;background:rgba(20,30,27,.92);color:#fff;font-size:14px;padding:8px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3;text-align:center}
+.toast.on{opacity:1}
+.kbs{display:flex;flex-direction:column;gap:5px;max-width:90%}
+.kbs .kb{max-width:none}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pop{animation:pop .3s cubic-bezier(.22,1,.36,1) both}
+.typing{align-self:flex-start;font-size:13px;color:var(--time);padding:2px 6px}
 .sugg{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--head);border-top:1px solid var(--line);scrollbar-width:thin}
 .sugg button{flex:none;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
 .sugg button:hover{border-color:var(--accent)}
@@ -153,11 +165,10 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
     <span class="badge">переход выполнен · 24.12.2026</span>
   </div>
   <h1>Радар перешёл на Hermes</h1>
-  <p class="lead">Радар и ассистент стали одним ботом на Hermes, на отдельном сервере. В одном чате приходят пятничные новости и сообщения о резких движениях крипты и биржи, а управлять всем можно кнопками внизу чата или обычным сообщением. Разговоры бот запоминает и находит по смыслу через векторную память. Старая схема в GitHub и Cloudflare выключена и удалена</p>
+  <p class="lead">Радар и ассистент стали одним ботом на Hermes, на отдельном сервере. В одном чате приходят пятничные новости и сообщения о резких движениях крипты и биржи, а управлять всем можно кнопками внизу чата или обычным сообщением. Бот помнит прошлые разговоры. Старая схема в GitHub и Cloudflare выключена и удалена</p>
   <ul class="stats">
     <li><b>1</b><span>бот вместо двух</span></li>
     <li><b>4 / 4</b><span>этапа пройдены</span></li>
-    <li><b>0 ₽</b><span>Hermes и память</span></li>
     <li><b>2</b><span>дела осталось</span></li>
   </ul>
 </header>
@@ -180,44 +191,24 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
     <div>
       <div class="phone" aria-label="Пример переписки в объединённом боте">
         <div class="tg"><div class="ava"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="var(--accent-ink)" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="var(--accent-ink)"/></svg></div><div><b>Ассистент</b><small>бот · пример</small></div></div>
-        <div class="chat">
+        <div class="chat" id="chat" aria-live="polite">
           <span class="day">Пятница</span>
           <div class="msg"><b>📡 Радар · 18–25 декабря</b>
 <b>Новости</b>
 1. 🤖 <b>ИИ-агент для переписки с клиентами вышел в открытый доступ</b> — …
 <i>Важно:</i> … · <a>источник</a>
-2. 📈 …
 <b>Гаджеты</b> ↓ (2)
 <i>👍/👎 — оценка, следующие выпуски подстроятся. 🔎 — подробный разбор.</i><span class="t">08:17</span></div>
-          <div class="kb k3"><button type="button">1👍</button><button type="button">1👎</button><button type="button">1🔎</button></div>
-          <div class="msg">🔎 <b>ИИ-агент для переписки с клиентами…</b>
-<b>Что случилось</b> …
-<b>Почему важно</b> …
-<b>Что сделать</b> …
-<i>Источники:</i> <a>2–3 ссылки</a><span class="t">08:20</span></div>
+          <div class="kb k3"><button type="button" data-a="fb:u:1">1👍</button><button type="button" data-a="fb:d:1">1👎</button><button type="button" data-a="more:1">1🔎</button></div>
           <span class="day">Понедельник</span>
           <div class="msg">🚨 📉 <b>Nvidia −8.2% за день</b> · акция
 <i>Почему:</i> … · <a>источник</a><span class="t">08:17</span></div>
-          <div class="msg me">₿ Рынок сейчас<span class="t">09:40</span></div>
-          <div class="msg"><b>Рынок сейчас</b>
-📈 <b>Биржа</b> · за день
-S&amp;P 500: … · −1.9%
-Золото: … · +0.4%
-Доллар / реал: … · +0.3%
-₿ <b>Крипта</b> · за сутки / за неделю
-Bitcoin: … · −2.1% / +3.0%<span class="t">09:40</span></div>
-          <div class="msg me">Почему упала Nvidia?<span class="t">09:42</span></div>
-          <div class="msg">Коротко: … Источники: …<span class="t">09:43</span></div>
-          <div class="msg me">⚙️ Настройки<span class="t">10:14</span></div>
-          <div class="msg"><b>⚙️ Настройки Радара</b>
-🕗 Отправка: 08:00 (Сан-Паулу)
-📰 Дайджест: вкл, день пт, новостей до 5, гаджетов до 2
-📈 Биржа: вкл, за день: индексы ±5%, акции ±7%…<span class="t">10:14</span></div>
-          <div class="kb k2"><button type="button">✅ Дайджест</button><button type="button">День: пт ▸</button><button type="button">✅ Алерты крипты</button><button type="button">✅ Биржа</button><button type="button">🕗 −1 час</button><button type="button">🕗 +1 час</button></div>
+          <span class="day hint">Нажимайте кнопки — бот ответит, как настоящий</span>
         </div>
-        <div class="rkb" aria-label="Кнопки внизу чата"><button type="button">📰 Дайджест сейчас</button><button type="button">₿ Рынок сейчас</button><button type="button">🗂 Прошлые выпуски</button><button type="button">⚙️ Настройки</button></div>
+        <div class="toast" id="toast" role="status"></div>
+        <div class="rkb" aria-label="Кнопки внизу чата"><button type="button" data-a="k:digest">📰 Дайджест сейчас</button><button type="button" data-a="k:market">₿ Рынок сейчас</button><button type="button" data-a="k:archive">🗂 Прошлые выпуски</button><button type="button" data-a="k:settings">⚙️ Настройки</button></div>
       </div>
-      <p class="explain">Иллюстрация: вид и кнопки — как в боте сейчас; новости и цифры придуманы для примера.</p>
+      <p class="explain">Интерактивный пример: кнопки и ответы — как в боте сейчас, новости и цифры придуманы. В боте разбор и выпуск готовятся несколько минут, здесь — сразу.</p>
     </div>
   </div>
 </section>
@@ -239,87 +230,7 @@ Bitcoin: … · −2.1% / +3.0%<span class="t">09:40</span></div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>Как устроено внутри</h2>
-    <div class="arch" role="img" aria-label="Схема: Telegram, один бот, Hermes на сервере; от него переписка, задачи по расписанию и память">
-      <div class="node top-node">Telegram · один бот</div>
-      <div class="vline"></div>
-      <div class="node core">Hermes на сервере<small>модель — DeepSeek</small></div>
-      <div class="vline"></div>
-      <div class="branches">
-        <div class="node">Переписка и поручения<small>поиск, сравнение, вопросы, настройки</small></div>
-        <div class="node">Задачи по расписанию<small>пятница — выпуск; каждый день — криптовалюта</small></div>
-        <div class="node">Память<small>Mem0 + Qdrant на сервере, векторы — локальная модель nomic-embed-text; факты из разговоров</small></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="alt">
-  <div class="wrap">
-    <h2>Векторная память</h2>
-    <p class="lead">Обычный поиск ищет совпадение слов, а векторная память — совпадение смысла. На вопрос «что было про автоматизацию переписки с клиентами» она найдёт новость «ИИ-агент для общения с покупателями вышел в открытый доступ», хотя общих слов там почти нет.</p>
-
-    <div class="grid2" style="margin-top:28px">
-      <div>
-        <h3>Что работает сейчас</h3>
-        <ul class="plain">
-          <li><b>Память о разговорах.</b> Факты вроде «готовые ИИ-инструменты — полезно» сохраняются между разговорами и находятся по смыслу. Проверено 24.12.</li>
-          <li><b>Архив выпусков.</b> На вопрос о прошлых выпусках бот ищет в присланном за полгода. Это поиск по архиву, а не по векторам.</li>
-          <li><b>Оценки 👍 / 👎</b> учитываются при отборе следующего выпуска.</li>
-          <li><b>Список устройств.</b> В чате бот сверяется с ним и не предлагает то, что уже есть.</li>
-        </ul>
-        <h3 style="margin-top:20px">Пока не сделано</h3>
-        <ul class="plain">
-          <li><b>Повторы по смыслу.</b> Сейчас повтор отсеивается по ссылке, поэтому одна новость с разных сайтов может прийти дважды.</li>
-          <li><b>Архив и оценки в векторной памяти.</b> Тогда искать по ним можно будет по смыслу. Добавим, если понадобится.</li>
-      </ul>
-      </div>
-      <div>
-        <h3>Как это работает</h3>
-        <ul class="tiers">
-          <li><div><h3>Разбор на факты</h3><small>После каждой реплики модуль Mem0 просит языковую модель выделить то, что стоит запомнить.</small></div></li>
-          <li><div><h3>Перевод в векторы</h3><small>Каждый факт превращается в набор чисел — «координаты смысла». Близкие по смыслу тексты получают близкие координаты.</small></div></li>
-          <li><div><h3>Хранение</h3><small>Векторы лежат в базе Qdrant — просто папка на диске сервера.</small></div></li>
-          <li><div><h3>Поиск</h3><small>Перед ответом бот переводит вопрос в вектор, достаёт из базы самые близкие факты и учитывает их в ответе.</small></div></li>
-        </ul>
-      </div>
-    </div>
-
-    <h3 style="margin-top:36px">Что выбрано</h3>
-    <div class="cmp">
-      <div class="cmp-row head"><span>Часть</span><span>Выбор</span><span>Почему</span></div>
-      <div class="cmp-row"><span>Модуль памяти</span><span>Mem0, официальный модуль для Hermes, режим «на своём сервере»</span><span>Поддерживает сама компания Mem0. Есть и сторонний модуль qdrant-memory от независимого разработчика — его не берём.</span></div>
-      <div class="cmp-row"><span>База</span><span>Qdrant прямо на сервере</span><span>Отдельный сервер базы не нужен. pgvector имеет смысл, только если уже стоит PostgreSQL.</span></div>
-      <div class="cmp-row"><span>Перевод в векторы</span><span>nomic-embed-text через Ollama — открытая модель, 274 МБ</span><span>Бесплатно, работает на самом сервере. У DeepSeek официального сервиса для векторов нет.</span></div>
-      <div class="cmp-row"><span>Разбор на факты</span><span>DeepSeek</span><span>Уже используется. В мастере настройки Mem0 его нет, поэтому подключён через адрес, совместимый с OpenAI. Проверено 24.12.2026: работает.</span></div>
-    </div>
-
-    <div class="grid2" style="margin-top:36px">
-      <div>
-        <h3>Сколько стоит</h3>
-        <ul class="plain">
-          <li><b>Векторы и база — 0 ₽:</b> всё работает на сервере.</li>
-          <li><b>Разбор на факты — по оценке около $0,5 в месяц.</b> Допущения: ~1 500 реплик в месяц, на каждую ~1 500 токенов на входе и ~200 на выходе, DeepSeek вне часов пик $0,15 и $0,60 за 1 млн токенов. 1 500 × (1 500 × 0,15 + 200 × 0,60) / 1 000 000 ≈ $0,52. Настоящий расход замерим за первую неделю.</li>
-          <li>Для сравнения: платные векторы OpenAI (text-embedding-3-small) стоят $0,02 за 1 млн токенов, но локальная модель бесплатна.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Проверено на установке</h3>
-        <ul class="plain">
-          <li>Mem0 1.3.0 с DeepSeek и nomic-embed-text: факт записался и нашёлся по вопросу, сформулированному другими словами.</li>
-          <li>Память входит в ежедневную зашифрованную резервную копию.</li>
-        </ul>
-        <h3 style="margin-top:20px">Конфиденциальность</h3>
-        <ul class="plain">
-          <li>База и векторы не покидают сервер.</li>
-          <li>Для разбора на факты текст реплики уходит в DeepSeek — туда же, куда он и так уходит для ответа.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section>
   <div class="wrap">
@@ -400,18 +311,6 @@ Bitcoin: … · −2.1% / +3.0%<span class="t">09:40</span></div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <h2>Стоимость</h2>
-    <div class="money">
-      <div><b>0 ₽</b><small>Hermes — открытый код, лицензия MIT</small></div>
-      <div><b>0 ₽</b><small>Mem0 и Qdrant на своём сервере</small></div>
-      <div><b>по факту</b><small>DeepSeek — зависит от того, сколько будут писать; замерим за первую неделю</small></div>
-      <div><b>0 ₽</b><small>Перевод текста в векторы — локальная модель на сервере. Разбор памяти на DeepSeek — по оценке меньше $1 в месяц</small></div>
-    </div>
-    <p class="small" style="margin-top:16px">Сервер — по тарифу хостинга. Если что-то выйдет дороже 1000 ₽ в месяц, сначала согласуем.</p>
-  </div>
-</section>
 
 
 <footer>
@@ -430,6 +329,114 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }, { amount: .12 });
   document.addEventListener("pointerdown", (e) => { const b = e.target.closest("button"); if (b) animate(b, { scale: [1, .96, 1] }, { duration: .22 }); });
 }
+
+// ---------------- интерактивный чат (пример; логика повторяет бота)
+const chat = document.getElementById("chat"), toastEl = document.getElementById("toast");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let clock = 10 * 60 + 2, busy = false;
+const hhmm = () => { clock++; return `${String(Math.floor(clock / 60) % 24).padStart(2, "0")}:${String(clock % 60).padStart(2, "0")}`; };
+const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+function toast(t) { toastEl.textContent = t; toastEl.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => toastEl.classList.remove("on"), 1800); }
+function show(el) { chat.appendChild(el); chat.scrollTo({ top: chat.scrollHeight, behavior: reduce ? "auto" : "smooth" }); if (!reduce) el.classList.add("pop"); return el; }
+function kbEl(rows) {  // как в Telegram: у каждой строки кнопок своя ширина ячеек
+  const box = document.createElement("div"); box.className = "kbs";
+  rows.forEach((row) => {
+    const k = document.createElement("div"); k.className = "kb"; k.style.gridTemplateColumns = `repeat(${row.length},minmax(0,1fr))`;
+    row.forEach(([t, a]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.dataset.a = a; k.appendChild(b); });
+    box.appendChild(k);
+  });
+  return box;
+}
+function msg(html, { me = false, kb = null, cls = "k2" } = {}) {
+  const m = document.createElement("div"); m.className = "msg" + (me ? " me" : "");
+  m.innerHTML = html + `<span class="t">${hhmm()}</span>`; show(m);
+  if (kb) m._kb = show(kbEl(kb));
+  return m;
+}
+async function botSays(html, opts) { const t = show(Object.assign(document.createElement("div"), { className: "typing", textContent: "печатает…" })); await wait(650); t.remove(); return msg(html, opts); }
+function edit(m, html) { m.innerHTML = html + `<span class="t">${m.querySelector(".t").textContent}</span>`; if (m._kb) { m._kb.remove(); m._kb = null; } }
+
+const DIGEST = `<b>📡 Радар · выпуск сейчас</b>
+<b>Новости</b>
+1. 📈 <b>Центробанк неожиданно снизил ставку</b> — …
+<i>Важно:</i> … · <a>источник</a>
+2. 🤖 <b>Новая модель ИИ дешевле прежней в 3 раза</b> — …
+<i>Важно:</i> … · <a>источник</a>
+<b>Гаджеты</b> ↓ (1)
+<i>👍/👎 — оценка, следующие выпуски подстроятся. 🔎 — подробный разбор.</i>`;
+const MARKET = `<b>Рынок сейчас</b>
+📈 <b>Биржа</b> · за день
+S&amp;P 500: 7,378 · +0.8%
+Nasdaq: 25,029 · +1.1%
+Золото: 3,655 · +1.0%
+Нефть Brent: 89.97 · −0.8%
+Доллар / реал: 5.65 · +0.1%
+₿ <b>Крипта</b> · за сутки / за неделю
+Bitcoin: $48,678 · +3.0% / +6.0%
+<i>Источник: CNBC · CoinGecko</i>`;
+const MORE = (n) => `🔎 <b>Находка ${n}: подробный разбор</b>
+<b>Что случилось</b>
+…
+<b>Почему важно</b>
+…
+<b>Что сделать</b>
+…
+<i>Источники:</i> <a>2–3 ссылки</a>`;
+const ISSUES = { "18.12": ["🚨 Срочное: …", "📰 Новость …", "📰 Новость …", "📱 Гаджет …"], "11.12": ["📰 Новость …", "📰 Новость …", "📱 Гаджет …"] };
+
+const S = { digest: true, crypto: true, markets: true, news: 5 };
+const on = (v) => (v ? "вкл" : "выкл");
+const settingsHtml = (note = "") => `<b>⚙️ Настройки Радара</b>${note ? `\n<i>${note}</i>` : ""}
+🕗 Отправка: 08:00 (Сан-Паулу)
+📰 Дайджест: ${on(S.digest)}, день пт, новостей до ${S.news}
+🪙 Алерты крипты: ${on(S.crypto)}
+📈 Биржа: ${on(S.markets)}, за день: индексы ±5%, акции ±7%`;
+const settingsKb = () => [[[`${S.digest ? "✅" : "⬜️"} Дайджест`, "st:digest"], [`${S.crypto ? "✅" : "⬜️"} Алерты крипты`, "st:crypto"]],
+  [[`${S.markets ? "✅" : "⬜️"} Биржа`, "st:markets"], ["✖️ Закрыть", "st:x"]], [["−", "st:-"], [`Новостей: ${S.news}`, "st:n"], ["+", "st:+"]]];
+let settingsMsg = null, fbN = 1;
+const LABEL = { digest: "Дайджест", crypto: "Алерты крипты", markets: "Биржа" };
+
+async function act(a, btn) {
+  const [kind, x, y] = a.split(":");
+  if (kind === "k") {
+    msg(btn.textContent, { me: true });
+    if (x === "digest") await botSays(`📰 <b>Прислать выпуск сейчас?</b>
+Соберу свежие новости и гаджеты, это займёт несколько минут. Выпуск придёт всем получателям Радара.`, { kb: [[["✅ Прислать", "run:yes"], ["Отмена", "run:no"]]] });
+    if (x === "market") await botSays(MARKET);
+    if (x === "archive") await botSays("🗂 <b>Прошлые выпуски</b> — выберите дату:", { kb: [[["18.12 · 4", "ar:18.12"]], [["11.12 · 3", "ar:11.12"]]], cls: "" });
+    if (x === "settings") { settingsMsg = await botSays(settingsHtml(), { kb: settingsKb(), cls: "k2" }); }
+  } else if (kind === "run") {
+    const m = btn.closest(".kbs").previousElementSibling;
+    if (x === "no") { toast("Отменено"); edit(m, "Ок, выпуск — по расписанию."); return; }
+    edit(m, "📰 Готовлю выпуск — придёт через несколько минут.");
+    await wait(900);
+    const n = ++fbN;
+    await botSays(DIGEST, { kb: [[[`1👍`, `fb:u:${n}a`], [`1👎`, `fb:d:${n}a`], [`1🔎`, `more:1`]], [[`2👍`, `fb:u:${n}b`], [`2👎`, `fb:d:${n}b`], [`2🔎`, `more:2`]]], cls: "k3" });
+  } else if (kind === "fb") {
+    btn.closest(".kb").querySelectorAll("button").forEach((b) => { if (b.dataset.a.endsWith(":" + y)) b.textContent = b.textContent.replace(/^✅ /, ""); });
+    btn.textContent = "✅ " + btn.textContent;
+    toast(x === "u" ? "Учту: такого — больше" : "Учту: такое больше не предлагать");
+  } else if (kind === "more") {
+    toast("Готовлю разбор — 1–3 минуты"); await wait(900); await botSays(MORE(x));
+  } else if (kind === "ar") {
+    const items = ISSUES[x] || [];
+    await botSays(`🗂 <b>Выпуск ${x}</b>\n` + items.map((t, i) => `${i + 1}. <a>${t}</a>`).join("\n") + "\n<i>🔎 — подробный разбор</i>",
+      { kb: [items.map((_, i) => [`${i + 1} 🔎`, `more:${i + 1}`])], cls: "k4" });
+  } else if (kind === "st" && settingsMsg) {
+    if (x === "x") { settingsMsg._kb.remove(); settingsMsg._kb = null; return; }
+    if (x === "n") return;
+    let note;
+    if (x === "+" || x === "-") { const old = S.news; S.news = Math.max(0, Math.min(15, S.news + (x === "+" ? 1 : -1))); note = `Новостей максимум: ${old} → ${S.news}`; }
+    else { S[x] = !S[x]; note = `${LABEL[x]}: ${on(!S[x])} → ${on(S[x])}`; }
+    toast(note);
+    const old = settingsMsg._kb; settingsMsg.innerHTML = settingsHtml(note) + `<span class="t">${settingsMsg.querySelector(".t").textContent}</span>`;
+    const k = kbEl(settingsKb()); old.replaceWith(k); settingsMsg._kb = k; chat.scrollTop = chat.scrollHeight;
+  }
+}
+document.querySelector(".phone").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-a]"); if (!b || busy) return;
+  busy = true; try { await act(b.dataset.a, b); } finally { busy = false; }
+});
 </script>
 </body>
 </html>
