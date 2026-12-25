@@ -195,8 +195,11 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
           <span class="day">Пятница</span>
           <div class="msg"><b>📡 Радар · 18–25 декабря</b>
 <b>Новости</b>
-1. 🤖 <b>ИИ-агент для переписки с клиентами вышел в открытый доступ</b> — …
-<i>Важно:</i> … · <a>источник</a>
+1. 🤖 <b>Закрытая бета приватного AI-агента для фаундеров</b>
+<b>Что произошло:</b> …
+<b>Почему важно:</b> …
+<b>Что сделать / доступ:</b> …
+<a>источник</a>
 <b>Гаджеты</b> ↓ (2)
 <i>👍/👎 — оценка, следующие выпуски подстроятся. 🔎 — подробный разбор.</i><span class="t">08:00</span></div>
           <div class="kb k3"><button type="button" data-a="fb:u:1">1👍</button><button type="button" data-a="fb:d:1">1👎</button><button type="button" data-a="more:1">1🔎</button></div>
@@ -241,6 +244,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <ul class="todo">
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>1. Меню бота</b><small>Сделано 24.12: в меню /settings, /new, /stop, у ассистента ещё /users. Остальные команды Hermes скрыты.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Внутрянка — только ассистентам</b><small>Служебные сообщения получают оба ассистента; руководителю — только выпуски и ответы.</small></div></li>
+          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Шаблон новостей</b><small>25.12: фокус 70/30 — закрытые технологии и AI / премиальный лайфстайл; 4 новые темы (венчур и DeepTech, кибербезопасность, longevity, лайфстайл и релокация); каждая новость — «Что произошло → Почему важно → Что сделать / доступ»; присланную статью бот оценит от 1 до 10. Машины не берём.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Выпуск точно ко времени</b><small>25.12: сборка начинается за час, а выпуск приходит ровно в назначенное время (раньше — с опозданием до 20 минут).</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Личные настройки и выпуски</b><small>25.12: у каждого свои настройки, оценки и история; выпуск и кнопки — только для того, кто нажал. Гаджетов до 4 — только эксклюзивные.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Биржа подключена</b><small>Индексы, 30 крупнейших акций мира, нефть и металлы, валюты. Проверка раз в день; включить, выключить и пороги — в ⚙️ Настройках. «Рынок сейчас» показывает и биржу — проверено в Telegram.</small></div></li>
@@ -360,10 +364,16 @@ function edit(m, html) { m.innerHTML = html + `<span class="t">${m.querySelector
 
 const DIGEST = `<b>📡 Радар · выпуск сейчас</b>
 <b>Новости</b>
-1. 📈 <b>Центробанк неожиданно снизил ставку</b> — …
-<i>Важно:</i> … · <a>источник</a>
-2. 🤖 <b>Новая модель ИИ дешевле прежней в 3 раза</b> — …
-<i>Важно:</i> … · <a>источник</a>
+1. 🚀 <b>Тир-1 фонд закрыл раунд в DeepTech-стартапе</b>
+<b>Что произошло:</b> …
+<b>Почему важно:</b> …
+<b>Что сделать / доступ:</b> …
+<a>источник</a>
+2. 🥂 <b>Новая программа налогового резидентства для фаундеров</b>
+<b>Что произошло:</b> …
+<b>Почему важно:</b> …
+<b>Что сделать / доступ:</b> …
+<a>источник</a>
 <b>Гаджеты</b> ↓ (1)
 <i>👍/👎 — оценка, следующие выпуски подстроятся. 🔎 — подробный разбор.</i>`;
 const MARKET = `<b>Рынок сейчас</b>
@@ -377,11 +387,11 @@ Nasdaq: 25,029 · +1.1%
 Bitcoin: $48,678 · +3.0% / +6.0%
 <i>Источник: CNBC · CoinGecko</i>`;
 const MORE = (n) => `🔎 <b>Находка ${n}: подробный разбор</b>
-<b>Что случилось</b>
+<b>Что произошло</b>
 …
-<b>Почему важно</b>
+<b>Почему это важно</b>
 …
-<b>Что сделать</b>
+<b>Что сделать / доступ</b>
 …
 <i>Источники:</i> <a>2–3 ссылки</a>`;
 const ISSUES = { "18.12": ["🚨 Срочное: …", "📰 Новость …", "📰 Новость …", "📱 Гаджет …"], "11.12": ["📰 Новость …", "📰 Новость …", "📱 Гаджет …"] };
