@@ -183,7 +183,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <li><div><h3>Незнакомые</h3><small>Бот им не отвечает, а ассистентам приходит карточка «Разрешить / Игнорировать». Дописано и проверено.</small></div></li>
         <li><div><h3>Управление кнопками</h3><small>Внизу чата всегда четыре кнопки: «Дайджест сейчас», «Рынок сейчас», «Прошлые выпуски», «Настройки». Писать боту можно и обычным текстом. Проверено 24.12.</small></div></li>
         <li><div><h3>Под новостями: 👍 / 👎 / 🔎</h3><small>Оценки учитываются при следующем отборе. 🔎 «Подробнее» — разбор с источниками за 1–3 минуты, только тому, кто нажал.</small></div></li>
-        <li><div><h3>Настройки — кнопками</h3><small>Команда /settings открывает меню: выбираете пункт и нажимаете значение. Если менять фразой, бот сначала спросит подтверждение.</small></div></li>
+        <li><div><h3>Настройки — у каждого свои</h3><small>Поменяли что-то кнопкой или фразой — меняется только у вас. Выпуск собирается по вашим настройкам и вашим оценкам 👍/👎, приходит в ваши день и время. «Дайджест сейчас» — только вам.</small></div></li>
         <li><div><h3>Руководитель не видит «внутрянку»</h3><small>Ему приходят только выпуски и ответы. Служебные сообщения — незнакомые, сбои, резервная копия — получают только ассистенты.</small></div></li>
         <li><div><h3>Биржа</h3><small>Подключена 24.12. Раз в день — резкие движения с причиной: индексы от 5%, 30 крупнейших акций мира от 7%, нефть и металлы от 5%, валюты от 2% (с курсом реала). Крипта — от 15% за сутки или 30% за неделю. Первая проверка — 25.12.</small></div></li>
       </ul>
@@ -241,6 +241,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <ul class="todo">
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>1. Меню бота</b><small>Сделано 24.12: в меню /settings, /new, /stop, у ассистента ещё /users. Остальные команды Hermes скрыты.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Внутрянка — только ассистентам</b><small>Служебные сообщения получают оба ассистента; руководителю — только выпуски и ответы.</small></div></li>
+          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Личные настройки и выпуски</b><small>25.12: у каждого свои настройки, оценки и история; выпуск и кнопки — только для того, кто нажал. Гаджетов до 4 — только эксклюзивные.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Биржа подключена</b><small>Индексы, 30 крупнейших акций мира, нефть и металлы, валюты. Проверка раз в день; включить, выключить и пороги — в ⚙️ Настройках. «Рынок сейчас» показывает и биржу — проверено в Telegram.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Управление кнопками</b><small>Внизу чата всегда: «Дайджест сейчас», «Рынок сейчас», «Прошлые выпуски», «Настройки». Под каждой новостью — 🔎 «Подробнее». Проверено в Telegram.</small></div></li>
         </ul>
@@ -386,7 +387,7 @@ const ISSUES = { "18.12": ["🚨 Срочное: …", "📰 Новость …"
 
 const S = { digest: true, crypto: true, markets: true, news: 5 };
 const on = (v) => (v ? "вкл" : "выкл");
-const settingsHtml = (note = "") => `<b>⚙️ Настройки Радара</b>${note ? `\n<i>${note}</i>` : ""}
+const settingsHtml = (note = "") => `<b>⚙️ Ваши настройки Радара</b>\n<i>${note || "Меняются только у вас."}</i>
 🕗 Отправка: 08:00 (Сан-Паулу)
 📰 Дайджест: ${on(S.digest)}, день пт, новостей до ${S.news}
 🪙 Алерты крипты: ${on(S.crypto)}
@@ -401,7 +402,7 @@ async function act(a, btn) {
   if (kind === "k") {
     msg(btn.textContent, { me: true });
     if (x === "digest") await botSays(`📰 <b>Прислать выпуск сейчас?</b>
-Соберу свежие новости и гаджеты, это займёт несколько минут. Выпуск придёт всем получателям Радара.`, { kb: [[["✅ Прислать", "run:yes"], ["Отмена", "run:no"]]] });
+Соберу свежие новости и гаджеты по вашим настройкам, это займёт несколько минут. Выпуск придёт только вам.`, { kb: [[["✅ Прислать", "run:yes"], ["Отмена", "run:no"]]] });
     if (x === "market") await botSays(MARKET);
     if (x === "archive") await botSays("🗂 <b>Прошлые выпуски</b> — выберите дату:", { kb: [[["18.12 · 4", "ar:18.12"]], [["11.12 · 3", "ar:11.12"]]], cls: "" });
     if (x === "settings") { settingsMsg = await botSays(settingsHtml(), { kb: settingsKb(), cls: "k2" }); }
