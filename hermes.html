@@ -232,6 +232,9 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
       <div class="cmp-row"><span>Таблица устройств, которые уже есть</span><span>нет</span><span>✅ в чате бот сверяется со списком</span></div>
       <div class="cmp-row"><span>Настройки</span><span>/settings показывает, менять нужно сообщением</span><span>✅ кнопками; фразой — после подтверждения</span></div>
       <div class="cmp-row"><span>Память о разговорах</span><span>нет</span><span>✅ запоминает факты и находит их по смыслу</span></div>
+      <div class="cmp-row"><span>Оценка новостей</span><span>ряд кнопок «1👍 2👍…» под общим текстом</span><span>✅ каждая новость — отдельным сообщением, с картинкой из статьи и своими 👍 / 👎 / 🔎</span></div>
+      <div class="cmp-row"><span>Новости за выбранный день</span><span>нет</span><span>✅ календарь кнопкой или фраза «новости за 15 декабря»</span></div>
+      <div class="cmp-row"><span>Итог месяца</span><span>нет</span><span>✅ «🏆 Лучшее за месяц» 1-го числа</span></div>
     </div>
   </div>
 </section>
@@ -243,7 +246,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
     <h2>Что осталось</h2>
     <div class="cols">
       <div>
-        <div class="colh"><h3>Сделано сегодня</h3></div>
+        <div class="colh"><h3>Сделано после перехода · 24–30.12</h3></div>
         <ul class="todo">
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>1. Меню бота</b><small>Сделано 24.12: в меню /settings, /new, /stop, у ассистента ещё /users. Остальные команды Hermes скрыты.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Внутрянка — только ассистентам</b><small>Служебные сообщения получают оба ассистента; руководителю — только выпуски и ответы.</small></div></li>
@@ -262,7 +265,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <div class="colh"><h3>Можно позже</h3></div>
         <ul class="todo">
           <li class="now"><span class="m"></span><div><b>1. Подключить руководителя</b><small>Ему нужно написать боту — ассистентам придёт карточка, остаётся нажать «Разрешить».</small><span class="who">нужно от руководителя</span></div></li>
-          <li class="now"><span class="m"></span><div><b>2. Первая неделя</b><small>Следить за выпусками и расходами DeepSeek. Первый выпуск через Hermes — пятница, 25.12.</small><span class="who">идёт</span></div></li>
+          <li class="now"><span class="m"></span><div><b>2. Первая неделя</b><small>Первый выпуск через Hermes пришёл по расписанию 25.12: 1 важное событие, 5 новостей, 1 гаджет и разбор ролика. Рынок проверяется каждый день, сбоев не было. Дальше — выпуск и «Лучшее за декабрь» 1 января; слежу за расходами DeepSeek.</small><span class="who">идёт</span></div></li>
           <li><span class="m"></span><div><b>Отдельный ключ DeepSeek</b><small>По желанию: чтобы считать расходы на переписку отдельно от выпусков.</small></div></li>
         </ul>
       </div>
@@ -300,7 +303,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Настройки кнопками</b><small>Меню /settings: выбрать пункт и нажать значение.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Переключение</b><small>24.12: нынешний бот работает через Hermes. Расписание в GitHub, бот и будильник в Cloudflare удалены.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Резервная копия</b><small>Каждую ночь, в зашифрованном виде: на сервере и в закрытом репозитории.</small></div></li>
-          <li class="now"><span class="m"></span><div><b>Первая неделя</b><small>Первый выпуск через Hermes — пятница, 25.12. Слежу за выпусками и расходами.</small><span class="who">идёт</span></div></li>
+          <li class="now"><span class="m"></span><div><b>Первая неделя</b><small>Первый выпуск через Hermes пришёл по расписанию 25.12: 1 важное событие, 5 новостей, 1 гаджет и разбор ролика. Рынок проверяется каждый день, сбоев не было. Дальше — выпуск и «Лучшее за декабрь» 1 января; слежу за расходами DeepSeek.</small><span class="who">идёт</span></div></li>
         </ul>
       </div>
     </div>
@@ -329,7 +332,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
 <footer>
   <div class="wrap">
     <p>Источники: <a href="https://hermes-agent.nousresearch.com/docs" rel="noreferrer">документация Hermes</a>; разделы документации на зеркале hermesagent.com — <a href="https://hermesagent.com/docs/user-guide/messaging/telegram" rel="noreferrer">Telegram</a>, <a href="https://hermesagent.com/docs/user-guide/security" rel="noreferrer">безопасность</a>, <a href="https://hermesagent.com/docs/integrations/providers" rel="noreferrer">модели</a>, <a href="https://hermesagent.com/docs/user-guide/features/memory" rel="noreferrer">память</a>, <a href="https://hermesagent.com/docs/user-guide/features/memory-providers" rel="noreferrer">модули памяти</a>, <a href="https://hermesagent.com/docs/user-guide/features/cron" rel="noreferrer">расписание</a>; <a href="https://forklog.com/en/?p=97908" rel="noreferrer">ForkLog</a>; курсы валют — <a href="https://frankfurter.dev" rel="noreferrer">Frankfurter (ЕЦБ)</a>.</p>
-    <p>Установлено и проверено 24.12.2026. <a href="./">← Страница Радара</a></p>
+    <p>Установлено и проверено 24.12.2026, обновлено 30.12.2026. <a href="./">← Страница Радара</a></p>
   </div>
 </footer>
 <script type="module">
