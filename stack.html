@@ -167,7 +167,7 @@ footer p{max-width:90ch}
   <div class="wrap">
     <h2>Как собирается выпуск</h2>
     <ol class="steps">
-      <li><div><b>Сбор кандидатов — бесплатно</b><p>Бот читает 48 лент за последние 7 дней. В общих лентах (ИИ, гаджеты, бизнес, жёсткие события) статьи сначала отсеиваются по ключевым словам, в узких — берутся все. Уже присланное этому человеку выкидывается. На тему — не больше 150 статей; обычно набирается 400–700 кандидатов.</p></div></li>
+      <li><div><b>Сбор кандидатов — бесплатно</b><p>Бот читает 48 лент за последние 7 дней. Статьи сначала отсеиваются по ключевым словам в заголовке и начале анонса — у каждой темы свой список (от 10 до 120 слов): так уходят спорт, сериалы, некрологи и советы по личным финансам. Уже присланное этому человеку выкидывается. На тему — не больше 150 статей; обычно набирается 400–700 кандидатов.</p></div></li>
       <li><div><b>Отбор — DeepSeek</b><p>Модель получает кандидатов, профиль читателя, правила, его последние оценки 👍/👎 и список уже присланного. Сама ищет в интернете то, чего нет в лентах (до 15 поисков), сверяет факты по двум источникам и ставит оценку 0–10.</p></div></li>
       <li><div><b>Порог и квоты — в коде</b><p>В выпуск — только от 8 (жёсткие события — от 9): до 5 новостей и до 4 гаджетов. Пустой выпуск — нормально.</p></div></li>
       <li><div><b>Проверка</b><p>Каждая ссылка открывается — битые выкидываются. Картинка — со страницы статьи (у поста Telegram — фото поста), фото гаджета — с сайта производителя, «купить» — официальный или проверенный магазин.</p></div></li>
@@ -668,31 +668,31 @@ https://www.youtube.com/watch?v=… , которую ты реально наш�
         <p class="small">5 лент · фильтр по ключевым словам</p>
         <ul><li>The Verge</li><li>Engadget</li><li>GSMArena</li><li>iXBT</li><li>3DNews</li></ul></article>
       <article class="src"><h3><span aria-hidden="true">📈</span> Рынки и экономика</h3>
-        <p class="small">6 лент · без фильтра — отбирает модель</p>
+        <p class="small">6 лент · фильтр по ключевым словам</p>
         <ul><li>Ведомости · экономика</li><li>CNBC · финансы</li><li>MarketWatch</li><li>The New York Times · экономика</li><li>The Economist · финансы</li><li>BBC · бизнес</li></ul></article>
       <article class="src"><h3><span aria-hidden="true">💼</span> Бизнес и законы</h3>
         <p class="small">3 ленты · фильтр по ключевым словам</p>
         <ul><li>Ведомости · бизнес</li><li>Frank Media</li><li>Коммерсантъ · бизнес</li></ul></article>
       <article class="src"><h3><span aria-hidden="true">🌍</span> Мировой бизнес</h3>
-        <p class="small">3 ленты · без фильтра — отбирает модель</p>
+        <p class="small">3 ленты · фильтр по ключевым словам</p>
         <ul><li>The New York Times · бизнес</li><li>CNBC · бизнес</li><li>The Economist · бизнес</li></ul></article>
       <article class="src"><h3><span aria-hidden="true">🌐</span> Мировые события</h3>
-        <p class="small">8 лент · без фильтра — отбирает модель</p>
+        <p class="small">8 лент · фильтр по ключевым словам</p>
         <ul><li>BBC · мир</li><li>The New York Times · мир</li><li>The Washington Post</li><li>Financial Times</li><li>Al Jazeera</li><li>Deutsche Welle</li><li>France 24</li><li>Коммерсантъ · мир</li></ul></article>
       <article class="src"><h3><span aria-hidden="true">🔬</span> Технологии</h3>
-        <p class="small">8 лент · без фильтра — отбирает модель</p>
+        <p class="small">8 лент · фильтр по ключевым словам</p>
         <ul><li>Ведомости · технологии</li><li>MIT Technology Review</li><li>Ars Technica</li><li>The New York Times · технологии</li><li>BBC · технологии</li><li>The Economist · наука и технологии</li><li>IEEE Spectrum</li><li>Telegram @datais</li></ul></article>
       <article class="src"><h3><span aria-hidden="true">🚀</span> Венчур и DeepTech</h3>
-        <p class="small">3 ленты · без фильтра — отбирает модель</p>
+        <p class="small">3 ленты · фильтр по ключевым словам</p>
         <ul><li>TechCrunch · венчур</li><li>Crunchbase News</li><li>Quanta Magazine</li></ul></article>
       <article class="src"><h3><span aria-hidden="true">🛡</span> Кибербезопасность и приватность</h3>
-        <p class="small">2 ленты · без фильтра — отбирает модель</p>
+        <p class="small">2 ленты · фильтр по ключевым словам</p>
         <ul><li>BleepingComputer</li><li>Krebs on Security</li></ul></article>
       <article class="src"><h3><span aria-hidden="true">🧬</span> Longevity и биохакинг</h3>
-        <p class="small">1 лента · без фильтра — отбирает модель</p>
+        <p class="small">1 лента · фильтр по ключевым словам</p>
         <ul><li>Fight Aging!</li></ul></article>
       <article class="src"><h3><span aria-hidden="true">🥂</span> Премиум-лайфстайл и релокация</h3>
-        <p class="small">3 ленты · без фильтра — отбирает модель</p>
+        <p class="small">3 ленты · фильтр по ключевым словам</p>
         <ul><li>Robb Report</li><li>Investment Migration Council</li><li>Monocle</li></ul></article>
       <article class="src"><h3><span aria-hidden="true">🚨</span> Жёсткие события</h3>
         <p class="small">2 ленты · фильтр по ключевым словам</p>
