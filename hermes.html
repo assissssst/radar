@@ -196,15 +196,16 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <div class="chat" id="chat" aria-live="polite">
           <span class="day">Пятница</span>
           <div class="msg"><b>📡 Радар · 18–25 декабря</b>
-<b>Новости</b>
-1. 🤖 <b>Закрытая бета приватного AI-агента для фаундеров</b>
+В выпуске: 📰 5 новостей · 📱 2 гаджета ↓
+
+<i>Под каждой находкой: 👍/👎 — оценка, следующие выпуски подстроятся; 🔎 — подробный разбор.</i><span class="t">08:00</span></div>
+          <div class="msg"><div class="photo">🖼 картинка из статьи</div>🤖 <b>Закрытая бета приватного AI-агента для фаундеров</b>  <i>1/5</i>
+
 <b>Что произошло:</b> …
 <b>Почему важно:</b> …
 <b>Что сделать / доступ:</b> …
-<a>источник</a>
-<b>Гаджеты</b> ↓ (2)
-<i>👍/👎 — оценка, следующие выпуски подстроятся. 🔎 — подробный разбор.</i><span class="t">08:00</span></div>
-          <div class="kb k3"><button type="button" data-a="fb:u:1">1👍</button><button type="button" data-a="fb:d:1">1👎</button><button type="button" data-a="more:1">1🔎</button></div>
+<a>источник</a><span class="t">08:00</span></div>
+          <div class="kbs"><div class="kb" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" data-a="fb:u:1">👍 Полезно</button><button type="button" data-a="fb:d:1">👎 Бесполезно</button></div><div class="kb" style="grid-template-columns:repeat(1,minmax(0,1fr))"><button type="button" data-a="more:1">🔎 Подробнее</button></div></div>
           <span class="day">Понедельник</span>
           <div class="msg">🚨 📉 <b>Nvidia −8.2% за день</b> · акция
 <i>Почему:</i> … · <a>источник</a><span class="t">08:00</span></div>
@@ -246,6 +247,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <ul class="todo">
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>1. Меню бота</b><small>Сделано 24.12: в меню /settings, /new, /stop, у ассистента ещё /users. Остальные команды Hermes скрыты.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Внутрянка — только ассистентам</b><small>Служебные сообщения получают оба ассистента; руководителю — только выпуски и ответы.</small></div></li>
+          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Каждая новость — отдельным сообщением</b><small>30.12: сначала короткий заголовок «что в выпуске», потом каждая новость своей карточкой — с картинкой из статьи (если она есть) и своими кнопками 👍 / 👎 / 🔎 прямо под ней. Так же — «Новости за дату» и «Лучшее за месяц» (у роликов — обложка). Списка кнопок «1👍 2👍…» больше нет.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Новости за дату</b><small>28.12: кнопка «📅 Новости за дату» открывает календарь — выбираете прошедший день (до года назад), бот присылает главное за этот день по вашему шаблону. Можно и написать: «новости за 15 декабря». Приходит только тому, кто попросил.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Рубрика «🏆 Лучшее за месяц»</b><small>28.12: 1-го числа — итог прошлого месяца: самые обсуждаемые и интересные новости, гаджеты и ролики. Лучшее из выпусков (с вашими 👍/👎) плюс то, что обсуждали, но в выпуски не попало. Первая — «Лучшее за декабрь» 1 января. Включить и выключить — в ⚙️ Настройках.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Новые источники</b><small>28.12: Telegram-каналы Machinelearning и Датаис — в мониторинге новостей; YouTube-каналы Mrwhosetheboss и RationalAnswer — в еженедельном разборе роликов.</small></div></li>
@@ -369,19 +371,13 @@ async function botSays(html, opts) { const t = show(Object.assign(document.creat
 function edit(m, html) { m.innerHTML = html + `<span class="t">${m.querySelector(".t").textContent}</span>`; if (m._kb) { m._kb.remove(); m._kb = null; } }
 
 const DIGEST = `<b>📡 Радар · выпуск сейчас</b>
-<b>Новости</b>
-1. 🚀 <b>Тир-1 фонд закрыл раунд в DeepTech-стартапе</b>
-<b>Что произошло:</b> …
-<b>Почему важно:</b> …
-<b>Что сделать / доступ:</b> …
-<a>источник</a>
-2. 🥂 <b>Новая программа налогового резидентства для фаундеров</b>
-<b>Что произошло:</b> …
-<b>Почему важно:</b> …
-<b>Что сделать / доступ:</b> …
-<a>источник</a>
-<b>Гаджеты</b> ↓ (1)
-<i>👍/👎 — оценка, следующие выпуски подстроятся. 🔎 — подробный разбор.</i>`;
+В выпуске: 📰 2 новости · 📱 1 гаджет ↓
+
+<i>Под каждой находкой: 👍/👎 — оценка, следующие выпуски подстроятся; 🔎 — подробный разбор.</i>`;
+// одна находка — одно сообщение: картинка из статьи (если есть) и свои кнопки
+const CARD = (emoji, title, num, photo) => (photo ? `<div class="photo">🖼 картинка из статьи</div>` : "")
+  + `${emoji} <b>${title}</b>  <i>${num}</i>\n\n<b>Что произошло:</b> …\n<b>Почему важно:</b> …\n<b>Что сделать / доступ:</b> …\n<a>источник</a>`;
+const ITEM_KB = (id, more) => [[["👍 Полезно", `fb:u:${id}`], ["👎 Бесполезно", `fb:d:${id}`]], [["🔎 Подробнее", `more:${more}`]]];
 const MARKET = `<b>Рынок сейчас</b>
 📈 <b>Биржа</b> · за день
 S&amp;P 500: 7,378 · +0.8%
@@ -443,22 +439,17 @@ async function act(a, btn) {
     edit(m, "📰 Готовлю выпуск — придёт через несколько минут.");
     await wait(900);
     const n = ++fbN;
-    await botSays(DIGEST, { kb: [[[`1👍`, `fb:u:${n}a`], [`1👎`, `fb:d:${n}a`], [`1🔎`, `more:1`]], [[`2👍`, `fb:u:${n}b`], [`2👎`, `fb:d:${n}b`], [`2🔎`, `more:2`]]], cls: "k3" });
+    await botSays(DIGEST);
+    await botSays(CARD("🚀", "Тир-1 фонд закрыл раунд в DeepTech-стартапе", "1/2", true), { kb: ITEM_KB(`${n}a`, 1) });
+    await botSays(CARD("🥂", "Новая программа налогового резидентства для фаундеров", "2/2", false), { kb: ITEM_KB(`${n}b`, 2) });
   } else if (kind === "dy") {
     if (!x) { toast("Этот день ещё не наступил"); return; }
     const m = btn.closest(".kbs").previousElementSibling;
     if (x === "x") { edit(m, "Ок, закрыто."); return; }
     edit(m, `📅 Готовлю новости за ${x}.2026 — придут через несколько минут.`);
     await wait(900);
-    await botSays(`<b>📅 Новости за ${x}.2026</b>
-
-<b>Новости</b>
-1. 🤖 <b>Главное этого дня по вашим темам</b>
-<b>Что произошло:</b> …
-<b>Почему важно:</b> …
-<b>Что сделать / доступ:</b> …
-<a>источник</a>`,
-      { kb: [[["1👍", "fb:u:d1"], ["1👎", "fb:d:d1"], ["1🔎", "more:1"]]], cls: "k3" });
+    await botSays(`<b>📅 Новости за ${x}.2026</b>\nВ выпуске: 📰 1 новость ↓`);
+    await botSays(CARD("🤖", "Главное этого дня по вашим темам", "1/1", true), { kb: ITEM_KB(`d${x}`, 1) });
   } else if (kind === "fb") {
     btn.closest(".kb").querySelectorAll("button").forEach((b) => { if (b.dataset.a.endsWith(":" + y)) b.textContent = b.textContent.replace(/^✅ /, ""); });
     btn.textContent = "✅ " + btn.textContent;
