@@ -272,43 +272,6 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
 
 <section class="alt">
   <div class="wrap">
-    <h2>Порядок перехода</h2>
-    <div class="progress"><b>4 / 4</b><div class="track"><i style="width:100%"></i></div><span class="small">переход выполнен 24.12; первая неделя — наблюдение</span></div>
-    <div class="cols">
-      <div>
-        <div class="colh"><h3>1. Подготовка</h3></div>
-        <ul class="todo">
-          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>План и решения руководителя</b><small>Кто пользуется, что поручать, кнопки, незнакомые.</small></div></li>
-          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Сервер и доступ</b><small>VPS на Ubuntu, вход по SSH-ключу.</small></div></li>
-          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Тестовый бот</b><small>Создан на рабочем аккаунте; на нём всё проверили до переключения.</small></div></li>
-          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Список устройств руководителя</b><small>Получен 23.12: 93 позиции. Хранится закрыто, на сайт не попадёт.</small></div></li>
-        </ul>
-      </div>
-      <div>
-        <div class="colh"><h3>2. Пробная установка</h3></div>
-        <ul class="todo">
-          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Hermes на сервере</b><small>Служба с автоперезапуском, модель DeepSeek. Работает под отдельным пользователем без прав администратора.</small></div></li>
-          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Кнопки и молчание для незнакомых</b><small>Дописаны плагином и проверены на тестовом боте.</small></div></li>
-          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Векторная память</b><small>Mem0, база Qdrant на сервере, векторы — локальная модель nomic-embed-text, разбор на DeepSeek. Работает.</small></div></li>
-        </ul>
-      </div>
-      <div>
-        <div class="colh"><h3>3. Перенос и 4. Переключение</h3></div>
-        <ul class="todo">
-          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Скрипты Радара в расписании Hermes</b><small>Выпуск, YouTube и криптовалюта. Пробный выпуск прошёл.</small></div></li>
-          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Данные со старого бота</b><small>Допущенные люди и находки перенесены, архив и устройства доступны боту.</small></div></li>
-          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Настройки кнопками</b><small>Меню /settings: выбрать пункт и нажать значение.</small></div></li>
-          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Переключение</b><small>24.12: нынешний бот работает через Hermes.</small></div></li>
-          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Резервная копия</b><small>Каждую ночь, в зашифрованном виде: на сервере и в закрытом репозитории.</small></div></li>
-          <li class="now"><span class="m"></span><div><b>Первая неделя</b><small>Первый выпуск через Hermes пришёл по расписанию 25.12: 1 важное событие, 5 новостей, 1 гаджет и разбор ролика. Рынок проверяется каждый день, сбоев не было. Дальше — выпуск и «Лучшее за декабрь» 1 января; слежу за расходами DeepSeek.</small><span class="who">идёт</span></div></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
     <h2>Безопасность</h2>
     <div class="grid2">
       <ul class="plain">
