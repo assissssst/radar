@@ -287,7 +287,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
 <footer>
   <div class="wrap">
     <p>Источники: <a href="https://hermes-agent.nousresearch.com/docs" rel="noreferrer">документация Hermes</a>; разделы документации на зеркале hermesagent.com — <a href="https://hermesagent.com/docs/user-guide/messaging/telegram" rel="noreferrer">Telegram</a>, <a href="https://hermesagent.com/docs/user-guide/security" rel="noreferrer">безопасность</a>, <a href="https://hermesagent.com/docs/integrations/providers" rel="noreferrer">модели</a>, <a href="https://hermesagent.com/docs/user-guide/features/memory" rel="noreferrer">память</a>, <a href="https://hermesagent.com/docs/user-guide/features/memory-providers" rel="noreferrer">модули памяти</a>, <a href="https://hermesagent.com/docs/user-guide/features/cron" rel="noreferrer">расписание</a>; <a href="https://forklog.com/en/?p=97908" rel="noreferrer">ForkLog</a>; курсы валют — <a href="https://frankfurter.dev" rel="noreferrer">Frankfurter (ЕЦБ)</a>.</p>
-    <p>Установлено и проверено 24.12.2026, обновлено 30.12.2026. <a href="stack.html">Как устроен Радар →</a> · <a href="./">← Страница Радара</a></p>
+    <p>Установлено и проверено 24.12.2026, обновлено 31.12.2026. <a href="stack.html">Как устроен Радар →</a> · <a href="./">← Страница Радара</a></p>
   </div>
 </footer>
 <script type="module">
@@ -380,26 +380,28 @@ const calKb = () => {  // декабрь 2026, сегодня — 28-е: буд�
 };
 const LABEL = { digest: "Дайджест", crypto: "Алерты крипты", markets: "Биржа" };
 
+async function runDigest() {
+  await botSays(`✅ <b>Принял в работу</b> — собираю выпуск по вашим настройкам.
+Обычно это 2–5 минут; новости придут отдельными сообщениями, только вам.`);
+  await wait(900);
+  const n = ++fbN;
+  await botSays(DIGEST);
+  await botSays(CARD("🚀", "Тир-1 фонд закрыл раунд в DeepTech-стартапе", "1/2", true), { kb: ITEM_KB(`${n}a`, 1) });
+  await botSays(CARD("🥂", "Новая программа налогового резидентства для фаундеров", "2/2", false), { kb: ITEM_KB(`${n}b`, 2) });
+}
+
 async function act(a, btn) {
   const [kind, x, y] = a.split(":");
   if (kind === "k") {
     msg(btn.textContent, { me: true });
-    if (x === "digest") await botSays(`📰 <b>Прислать выпуск сейчас?</b>
-Соберу свежие новости и гаджеты по вашим настройкам, это займёт несколько минут. Выпуск придёт только вам.`, { kb: [[["✅ Прислать", "run:yes"], ["Отмена", "run:no"]]] });
+    if (x === "digest") await runDigest();
     if (x === "market") await botSays(MARKET);
     if (x === "day") await botSays(`📅 <b>Новости за дату</b>
 Выберите день — пришлю главное, что произошло в этот день, по вашим темам. Займёт несколько минут. Можно и написать: «новости за 15 декабря».`, { kb: calKb() });
     if (x === "archive") await botSays("🗂 <b>Прошлые выпуски</b> — выберите дату:", { kb: [[["18.12 · 4", "ar:18.12"]], [["11.12 · 3", "ar:11.12"]]], cls: "" });
     if (x === "settings") { settingsMsg = await botSays(settingsHtml(), { kb: settingsKb(), cls: "k2" }); }
   } else if (kind === "run") {
-    const m = btn.closest(".kbs").previousElementSibling;
-    if (x === "no") { toast("Отменено"); edit(m, "Ок, выпуск — по расписанию."); return; }
-    edit(m, "📰 Готовлю выпуск — придёт через несколько минут.");
-    await wait(900);
-    const n = ++fbN;
-    await botSays(DIGEST);
-    await botSays(CARD("🚀", "Тир-1 фонд закрыл раунд в DeepTech-стартапе", "1/2", true), { kb: ITEM_KB(`${n}a`, 1) });
-    await botSays(CARD("🥂", "Новая программа налогового резидентства для фаундеров", "2/2", false), { kb: ITEM_KB(`${n}b`, 2) });
+    await runDigest();
   } else if (kind === "dy") {
     if (!x) { toast("Этот день ещё не наступил"); return; }
     const m = btn.closest(".kbs").previousElementSibling;
