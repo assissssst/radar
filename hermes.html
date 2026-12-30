@@ -380,14 +380,31 @@ const calKb = () => {  // декабрь 2026, сегодня — 28-е: буд�
 };
 const LABEL = { digest: "Дайджест", crypto: "Алерты крипты", markets: "Биржа" };
 
+// «Дайджест сейчас» — из подборки с весами: сразу самые весомые, дальше «➕ Ещё» по убыванию веса
+const WCARD = (emoji, title, num, w, photo) => (photo ? `<div class="photo">🖼 картинка из статьи</div>` : "")
+  + `${emoji} <b>${title}</b>  <i>${num}</i>\n\n<b>Что произошло:</b> …\n<b>Почему важно:</b> …\n⚖️ Вес ${w}/10\n<a>источник</a>`;
+const POOL = [["🌐", "США нанесли удары по Кубе из-за производства дронов", 10, true], ["📈", "ФРС: впереди новые повышения ставки", 8, false],
+  ["🛡", "АНБ признало слабости в ECC и Diffie-Hellman", 8, true], ["🤖", "Открытая модель догнала закрытые на задачах кода", 7, false],
+  ["🚀", "Тир-1 фонд закрыл раунд в DeepTech-стартапе", 7, false], ["🥂", "Новая программа резидентства для фаундеров", 6, true],
+  ["📈", "Нефть: ОПЕК+ сохранил добычу", 6, false], ["💻", "Вышел новый чип на 15% быстрее", 3, false]];
+let poolPos = 0;
+async function sendPage(first) {
+  const n = first ? 3 : 2, page = POOL.slice(poolPos, poolPos + n);
+  if (!page.length) { await botSays("Это всё, что сейчас есть в подборке за неделю. Новое добавляется каждый час."); return; }
+  await botSays(`📰 <b>${first ? "Самое важное сейчас" : "Ещё новости"}</b>\n${page.length} — от самой весомой к менее весомой (вес ${page[0][2]}…${page[page.length - 1][2]} из 10).`
+    + (first ? "\nСколько прислать, Радар решил сам — по весу новостей." : ""));
+  for (const [i, [e, t, w, ph]] of page.entries()) await botSays(WCARD(e, t, `${i + 1}/${page.length}`, w, ph), { kb: ITEM_KB(`p${poolPos + i}`, poolPos + i + 1) });
+  poolPos += page.length;
+  const left = POOL.length - poolPos;
+  if (left) await botSays(`В подборке за неделю ещё ${left} — дальше по убыванию веса.`, { kb: [[["➕ Ещё 2", "nx"]]] });
+  else await botSays("Это всё, что сейчас есть в подборке за неделю. Новое добавляется каждый час.");
+}
 async function runDigest() {
-  await botSays(`✅ <b>Принял в работу</b> — собираю выпуск по вашим настройкам.
-Обычно это 2–5 минут; новости придут отдельными сообщениями, только вам.`);
-  await wait(900);
-  const n = ++fbN;
-  await botSays(DIGEST);
-  await botSays(CARD("🚀", "Тир-1 фонд закрыл раунд в DeepTech-стартапе", "1/2", true), { kb: ITEM_KB(`${n}a`, 1) });
-  await botSays(CARD("🥂", "Новая программа налогового резидентства для фаундеров", "2/2", false), { kb: ITEM_KB(`${n}b`, 2) });
+  poolPos = 0;
+  await botSays(`✅ <b>Принял в работу</b> — беру из подборки самые весомые новости.
+Обычно до минуты; придут отдельными сообщениями, только вам. Дальше — кнопка «➕ Ещё».`);
+  await wait(700);
+  await sendPage(true);
 }
 
 async function act(a, btn) {
@@ -402,6 +419,11 @@ async function act(a, btn) {
     if (x === "settings") { settingsMsg = await botSays(settingsHtml(), { kb: settingsKb(), cls: "k2" }); }
   } else if (kind === "run") {
     await runDigest();
+  } else if (kind === "nx") {
+    const m = btn.closest(".kbs").previousElementSibling;
+    edit(m, "✅ Принял — присылаю следующие по весу.");
+    await wait(600);
+    await sendPage(false);
   } else if (kind === "dy") {
     if (!x) { toast("Этот день ещё не наступил"); return; }
     const m = btn.closest(".kbs").previousElementSibling;
