@@ -165,6 +165,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
 <header class="wrap">
   <h1>Радар</h1>
   <p class="lead">В одном чате приходят пятничные новости и сообщения о резких движениях крипты и биржи, а управлять всем можно кнопками внизу чата или обычным сообщением. Бот помнит прошлые разговоры.</p>
+  <p><a href="stack.html">Как устроен Радар: стек, схема работы, источники →</a></p>
 </header>
 
 <section>
@@ -242,6 +243,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
         <ul class="todo">
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>1. Меню бота</b><small>Сделано 24.12: в меню /settings, /new, /stop, у ассистента ещё /users. Остальные команды Hermes скрыты.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Внутрянка — только ассистентам</b><small>Служебные сообщения получают оба ассистента; руководителю — только выпуски и ответы.</small></div></li>
+          <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Тема «🌐 Мировые события»</b><small>30.12: войны, военные удары, перевороты, смена власти в крупных странах — теперь обязательно попадают в выпуск, даже без прямой связи с бизнесом. 8 изданий из разных стран: BBC, NYT, Washington Post, FT, Al Jazeera, DW, France 24, Коммерсантъ. Пробный выпуск: «США ударили по Кубе» — первой новостью.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Каждая новость — отдельным сообщением</b><small>30.12: сначала короткий заголовок «что в выпуске», потом каждая новость своей карточкой — с картинкой из статьи (если она есть) и своими кнопками 👍 / 👎 / 🔎 прямо под ней. Так же — «Новости за дату» и «Лучшее за месяц» (у роликов — обложка). Списка кнопок «1👍 2👍…» больше нет.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Новости за дату</b><small>28.12: кнопка «📅 Новости за дату» открывает календарь — выбираете прошедший день (до года назад), бот присылает главное за этот день по вашему шаблону. Можно и написать: «новости за 15 декабря». Приходит только тому, кто попросил.</small></div></li>
           <li class="done"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Рубрика «🏆 Лучшее за месяц»</b><small>28.12: 1-го числа — итог прошлого месяца: самые обсуждаемые и интересные новости, гаджеты и ролики. Лучшее из выпусков (с вашими 👍/👎) плюс то, что обсуждали, но в выпуски не попало. Первая — «Лучшее за декабрь» 1 января. Включить и выключить — в ⚙️ Настройках.</small></div></li>
@@ -285,7 +287,7 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);border-top:1px soli
 <footer>
   <div class="wrap">
     <p>Источники: <a href="https://hermes-agent.nousresearch.com/docs" rel="noreferrer">документация Hermes</a>; разделы документации на зеркале hermesagent.com — <a href="https://hermesagent.com/docs/user-guide/messaging/telegram" rel="noreferrer">Telegram</a>, <a href="https://hermesagent.com/docs/user-guide/security" rel="noreferrer">безопасность</a>, <a href="https://hermesagent.com/docs/integrations/providers" rel="noreferrer">модели</a>, <a href="https://hermesagent.com/docs/user-guide/features/memory" rel="noreferrer">память</a>, <a href="https://hermesagent.com/docs/user-guide/features/memory-providers" rel="noreferrer">модули памяти</a>, <a href="https://hermesagent.com/docs/user-guide/features/cron" rel="noreferrer">расписание</a>; <a href="https://forklog.com/en/?p=97908" rel="noreferrer">ForkLog</a>; курсы валют — <a href="https://frankfurter.dev" rel="noreferrer">Frankfurter (ЕЦБ)</a>.</p>
-    <p>Установлено и проверено 24.12.2026, обновлено 30.12.2026. <a href="./">← Страница Радара</a></p>
+    <p>Установлено и проверено 24.12.2026, обновлено 30.12.2026. <a href="stack.html">Как устроен Радар →</a> · <a href="./">← Страница Радара</a></p>
   </div>
 </footer>
 <script type="module">

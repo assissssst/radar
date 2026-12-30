@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Как устроен Радар</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{
+  --bg:#fbfaf6;--card:#fff;--line:#dce5df;--text:#163931;--muted:#5c736c;
+  --accent:#126453;--accent-ink:#fff;--soft:#eef4f0;--chip:#e3efe8;--chip-text:#126453;--warn:#9a4a12;
+  --shadow:0 18px 40px -30px rgba(22,57,49,.45);--r:20px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1210;--card:#15221e;--line:rgba(255,255,255,.09);--text:#e9f2ed;--muted:#93a8a0;
+  --accent:#5cc59a;--accent-ink:#06130e;--soft:#13201c;--chip:#24413a;--chip-text:#d6efe3;--warn:#f0b27f;
+  --shadow:0 18px 50px -30px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+header.wrap{padding-top:clamp(40px,7vw,72px)}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.04;letter-spacing:-.03em;margin:0 0 14px;font-weight:750}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:750}
+h3{font-size:18px;margin:0 0 6px;font-weight:650}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:62ch}
+.small{font-size:14px;color:var(--muted)}
+section{padding:clamp(40px,6vw,84px) 0}
+.alt{background:var(--soft)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none;margin-bottom:8px}
+.nums{display:flex;flex-wrap:wrap;gap:12px 32px;margin:24px 0 0;padding:0;list-style:none}
+.nums b{display:block;font-size:30px;font-weight:750;letter-spacing:-.02em;color:var(--accent);line-height:1.1}
+.nums span{font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow)}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+.card .tag{display:inline-block;font-size:12px;font-weight:650;letter-spacing:.02em;text-transform:uppercase;color:var(--chip-text);background:var(--chip);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.card code,.src code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border-radius:6px;padding:1px 5px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li:first-child{border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:750}
+.steps p{margin:0;color:var(--muted)}
+.steps b{display:block;color:var(--text);margin-bottom:2px}
+.src{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.src ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.src li{margin:2px 0}
+.why{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.note{border-left:3px solid var(--warn);padding:4px 0 4px 14px;color:var(--muted);max-width:72ch}
+footer{padding:36px 0 56px;font-size:14px;color:var(--muted)}
+footer p{max-width:90ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="back" href="hermes.html">← Радар</a>
+  <h1>Как устроен Радар</h1>
+  <p class="lead">На чём работает бот, как он собирает выпуск и откуда берёт новости. Данные — по состоянию на 30.12.2026.</p>
+  <ul class="nums">
+    <li><b>48</b><span>новостных лент: 46 RSS и 2 Telegram-канала</span></li>
+    <li><b>12</b><span>тем</span></li>
+    <li><b>4</b><span>YouTube-канала + поиск роликов</span></li>
+    <li><b>57</b><span>котировок биржи</span></li>
+  </ul>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Стек</h2>
+    <p class="small">Платные здесь только запросы к DeepSeek и сам сервер. Остальное — бесплатное, открытое и работает на этом же сервере.</p>
+    <div class="grid">
+      <article class="card"><span class="tag">Сервер</span><h3>VPS на Ubuntu 26.04 LTS</h3><p>1 процессор, 2 ГБ памяти, 19 ГБ диска. Бот работает под отдельным пользователем без прав администратора и сам перезапускается при сбое (служба systemd).</p></article>
+      <article class="card"><span class="tag">Агент</span><h3>Hermes Agent v1.1.0</h3><p>Открытый агент от Nous Research. Держит связь с Telegram, ведёт диалог, ищет в интернете, запускает задачи по расписанию.</p></article>
+      <article class="card"><span class="tag">Наш модуль</span><h3>Плагин <code>radar_hermes</code></h3><p>Написан для Радара: кнопки внизу чата, ⚙️ Настройки, календарь, 👍/👎 и 🔎, допуск новых людей, служебное — только ассистентам.</p></article>
+      <article class="card"><span class="tag">Модель</span><h3>DeepSeek (<code>deepseek-flash</code>)</h3><p>С веб-поиском. Оценивает новости 0–10, проверяет факты, пишет по шаблону, отвечает в чате, делает разборы. Единственная платная часть, кроме сервера.</p></article>
+      <article class="card"><span class="tag">Память</span><h3>Mem0 + Qdrant + Ollama</h3><p>Бот запоминает факты из разговоров и находит их по смыслу. Векторы считает локальная модель <code>nomic-embed-text</code> (Ollama 0.40), хранит база Qdrant — всё на сервере, наружу не уходит.</p></article>
+      <article class="card"><span class="tag">Код Радара</span><h3>Python 3.12</h3><p>Сбор и отбор новостей, выпуск, рынок, YouTube. Библиотеки: <code>feedparser</code> (RSS), <code>requests</code>, <code>PyYAML</code>, <code>youtube-transcript-api</code>. Все правила — в файле настроек, без кода.</p></article>
+      <article class="card"><span class="tag">Рынок</span><h3>CNBC, CoinGecko, ЕЦБ</h3><p>Котировки — открытые данные CNBC: 11 индексов, 31 крупнейших акций мира, 5 видов сырья, 8 валютных пар и пары с валютой страны. Крипта — CoinGecko, запасной источник валют — курсы ЕЦБ (Frankfurter).</p></article>
+      <article class="card"><span class="tag">YouTube</span><h3>Субтитры роликов</h3><p>Бот скачивает субтитры и разбирает ролик через DeepSeek. Запасной путь — Gemini по ссылке, но ключа Gemini пока нет: если YouTube не отдаёт субтитры серверу, ролик не разбирается.</p></article>
+      <article class="card"><span class="tag">Сохранность</span><h3>Резервная копия каждую ночь</h3><p>Зашифрованная копия данных — на сервере и в закрытом репозитории. Ключей в ней нет.</p></article>
+      <article class="card"><span class="tag">Этот сайт</span><h3>GitHub Pages</h3><p>Статичные страницы без сбора данных и закрытые от поисковиков; анимации — библиотека Motion.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Как собирается выпуск</h2>
+    <ol class="steps">
+      <li><div><b>Каждый час — «пора?»</b><p>Расписание Hermes в :00 проверяет, не время ли выпуска у кого-то из получателей: у каждого свой день, время и часовой пояс. За час до выпуска начинается сборка.</p></div></li>
+      <li><div><b>Сбор кандидатов — бесплатно</b><p>Бот читает 48 лент за последние 7 дней. В общих лентах (ИИ, гаджеты, бизнес, жёсткие события) статьи сначала отсеиваются по ключевым словам, в узких — берутся все. Уже присланное выкидывается — повторов нет. На тему — не больше 150 статей.</p></div></li>
+      <li><div><b>Отбор — DeepSeek</b><p>Модель читает кандидатов вместе с профилем читателя и его оценками 👍/👎, сама ищет в интернете то, чего нет в лентах (до 15 поисков), сверяет факты по двум источникам и ставит оценку 0–10. В выпуск — только от 8 (жёсткие события — от 9): до 5 новостей и до 4 гаджетов. Пустой выпуск — нормально.</p></div></li>
+      <li><div><b>Проверка</b><p>Каждая ссылка открывается: битые выкидываются. Картинка берётся со страницы статьи, фото гаджета — с сайта производителя, «купить» ведёт в официальный или проверенный магазин.</p></div></li>
+      <li><div><b>Доставка ровно ко времени</b><p>Готовые сообщения ждут назначенного часа. Сначала заголовок «что в выпуске», потом каждая новость своей карточкой с кнопками 👍 / 👎 / 🔎. Выпуск видит только тот, кому он собран.</p></div></li>
+      <li><div><b>Обратная связь</b><p>👍 и 👎 попадают в следующий отбор: похожего становится больше или меньше. 🔎 «Подробнее» — отдельный разбор с источниками за 1–3 минуты.</p></div></li>
+    </ol>
+    <p class="small" style="margin-top:18px">Кроме выпуска: рынок проверяется раз в день (сообщение — только при резком движении, вместе с причиной), разбор YouTube — по пятницам, «🏆 Лучшее за месяц» — 1-го числа, «📅 Новости за дату» — по кнопке.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Источники по темам</h2>
+    <p class="small">Всего 48 разных лент (46 RSS и 2 Telegram-канала; Hacker News стоит в двух темах). Плюс YouTube-каналы OpenAI, Anthropic, Mrwhosetheboss, RationalAnswer и веб-поиск DeepSeek. Языки любые — выпуск всегда по-русски.</p>
+    <div class="grid">
+      <article class="src"><h3><span aria-hidden="true">🤖</span> Нейросети</h3>
+        <p class="small">5 лент · фильтр по ключевым словам</p>
+        <ul><li>TechCrunch · ИИ</li><li>Simon Willison</li><li>Hacker News (от 300 голосов)</li><li>Хабр</li><li>Telegram @ai_machinelearning_big_data</li></ul></article>
+      <article class="src"><h3><span aria-hidden="true">📱</span> Гаджеты</h3>
+        <p class="small">5 лент · фильтр по ключевым словам</p>
+        <ul><li>The Verge</li><li>Engadget</li><li>GSMArena</li><li>iXBT</li><li>3DNews</li></ul></article>
+      <article class="src"><h3><span aria-hidden="true">📈</span> Рынки и экономика</h3>
+        <p class="small">6 лент · без фильтра — отбирает модель</p>
+        <ul><li>Ведомости · экономика</li><li>CNBC · финансы</li><li>MarketWatch</li><li>The New York Times · экономика</li><li>The Economist · финансы</li><li>BBC · бизнес</li></ul></article>
+      <article class="src"><h3><span aria-hidden="true">💼</span> Бизнес и законы</h3>
+        <p class="small">3 ленты · фильтр по ключевым словам</p>
+        <ul><li>Ведомости · бизнес</li><li>Frank Media</li><li>Коммерсантъ · бизнес</li></ul></article>
+      <article class="src"><h3><span aria-hidden="true">🌍</span> Мировой бизнес</h3>
+        <p class="small">3 ленты · без фильтра — отбирает модель</p>
+        <ul><li>The New York Times · бизнес</li><li>CNBC · бизнес</li><li>The Economist · бизнес</li></ul></article>
+      <article class="src"><h3><span aria-hidden="true">🌐</span> Мировые события</h3>
+        <p class="small">8 лент · без фильтра — отбирает модель</p>
+        <ul><li>BBC · мир</li><li>The New York Times · мир</li><li>The Washington Post</li><li>Financial Times</li><li>Al Jazeera</li><li>Deutsche Welle</li><li>France 24</li><li>Коммерсантъ · мир</li></ul></article>
+      <article class="src"><h3><span aria-hidden="true">🔬</span> Технологии</h3>
+        <p class="small">8 лент · без фильтра — отбирает модель</p>
+        <ul><li>Ведомости · технологии</li><li>MIT Technology Review</li><li>Ars Technica</li><li>The New York Times · технологии</li><li>BBC · технологии</li><li>The Economist · наука и технологии</li><li>IEEE Spectrum</li><li>Telegram @datais</li></ul></article>
+      <article class="src"><h3><span aria-hidden="true">🚀</span> Венчур и DeepTech</h3>
+        <p class="small">3 ленты · без фильтра — отбирает модель</p>
+        <ul><li>TechCrunch · венчур</li><li>Crunchbase News</li><li>Quanta Magazine</li></ul></article>
+      <article class="src"><h3><span aria-hidden="true">🛡</span> Кибербезопасность и приватность</h3>
+        <p class="small">2 ленты · без фильтра — отбирает модель</p>
+        <ul><li>BleepingComputer</li><li>Krebs on Security</li></ul></article>
+      <article class="src"><h3><span aria-hidden="true">🧬</span> Longevity и биохакинг</h3>
+        <p class="small">1 лента · без фильтра — отбирает модель</p>
+        <ul><li>Fight Aging!</li></ul></article>
+      <article class="src"><h3><span aria-hidden="true">🥂</span> Премиум-лайфстайл и релокация</h3>
+        <p class="small">3 ленты · без фильтра — отбирает модель</p>
+        <ul><li>Robb Report</li><li>Investment Migration Council</li><li>Monocle</li></ul></article>
+      <article class="src"><h3><span aria-hidden="true">🚨</span> Жёсткие события</h3>
+        <p class="small">2 ленты · фильтр по ключевым словам</p>
+        <ul><li>Cointelegraph</li><li>Hacker News (от 300 голосов)</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Как подбирались источники</h2>
+    <div class="why">
+      <article class="card"><h3>Бесплатно и без подписки</h3><p>Только открытые RSS-ленты и публичные страницы Telegram-каналов: без ключей, платных подписок и входа в аккаунт.</p></article>
+      <article class="card"><h3>Проверено с сервера</h3><p>Каждая лента открыта с нашего сервера. Отпали те, что не отдают ленту или блокируют: Guardian (ошибка 403), Politico, AP. 30.12 из 14 мировых лент работали 11.</p></article>
+      <article class="card"><h3>Видна вся неделя</h3><p>В ленте должно быть видно 7 дней. РБК и Интерфакс не подошли: в их RSS только последние часы. Telegram-каналы бот листает назад на всю неделю.</p></article>
+      <article class="card"><h3>Мир, а не одна страна</h3><p>Читатель живёт не в России, поэтому 22.12 добавлены NYT, BBC, The Economist, IEEE Spectrum. Российские издания остались, но в выпуск идёт только важное для мира.</p></article>
+      <article class="card"><h3>Под шаблон руководителя</h3><p>25.12, по присланному шаблону, добавлены темы и ленты: венчур и DeepTech, кибербезопасность, longevity, премиум-лайфстайл и релокация. Транспорт исключён полностью.</p></article>
+      <article class="card"><h3>По вашему запросу</h3><p>28.12 — Telegram-каналы @ai_machinelearning_big_data и @datais, YouTube-каналы Mrwhosetheboss и RationalAnswer. 30.12 — тема «Мировые события»: 8 изданий из США, Великобритании, Германии, Франции, Катара и России, чтобы видеть событие с разных сторон.</p></article>
+    </div>
+    <p class="note" style="margin-top:20px">Первые ленты (21.12) подобрал Claude при настройке — известные профильные издания по ИИ и гаджетам; потом список расширялся по шагам выше. Ленты — только сырьё: что попадёт в выпуск, решает отбор, а не список источников.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Документация: <a href="https://hermes-agent.nousresearch.com/docs" rel="noreferrer">Hermes Agent</a>, <a href="https://api-docs.deepseek.com" rel="noreferrer">DeepSeek API</a>, <a href="https://docs.mem0.ai" rel="noreferrer">Mem0</a>, <a href="https://qdrant.tech/documentation/" rel="noreferrer">Qdrant</a>, <a href="https://ollama.com/library/nomic-embed-text" rel="noreferrer">nomic-embed-text</a>, <a href="https://frankfurter.dev" rel="noreferrer">Frankfurter (ЕЦБ)</a>, <a href="https://www.coingecko.com/en/api" rel="noreferrer">CoinGecko</a>, <a href="https://motion.dev" rel="noreferrer">Motion</a>. Версии — с сервера 30.12.2026.</p>
+    <p><a href="hermes.html">← Радар</a></p>
+  </div>
+</footer>
+
+<script type="module">
+import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11/+esm";
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  inView("section", (el) => {
+    animate(el.querySelector("h2"), { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, easing: [0.22, 1, 0.36, 1] });
+    const items = el.querySelectorAll(".card, .src, .steps li");
+    if (items.length) animate(items, { opacity: [0, 1], y: [18, 0] }, { duration: 0.45, delay: stagger(0.04), easing: [0.22, 1, 0.36, 1] });
+  }, { amount: 0.12 });
+}
+</script>
+</body>
+</html>
